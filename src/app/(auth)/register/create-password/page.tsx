@@ -18,33 +18,14 @@ interface RegistrationData {
   phone: string;
 }
 
-function LockIcon() {
-  return (
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#172033"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="4" y="10" width="16" height="11" rx="1" />
-      <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-    </svg>
-  );
-}
-
 function EyeIcon({ visible }: { visible: boolean }) {
   return (
     <svg
-      width="17"
-      height="17"
+      width="18"
+      height="18"
       viewBox="0 0 24 24"
       fill="none"
-      stroke="#172033"
+      stroke="currentColor"
       strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -78,7 +59,6 @@ function CreatePasswordContent() {
 
   const [errors, setErrors] = useState<FormErrors>({});
   const [message, setMessage] = useState("");
-
   const [isLoading, setIsLoading] = useState(false);
 
   const registrationData: RegistrationData = {
@@ -167,80 +147,35 @@ function CreatePasswordContent() {
   };
 
   const inputClass = (field: keyof FormErrors) =>
-    `h-[42px] w-full border bg-white pl-9 pr-10 text-[12px] text-[#172033] outline-none transition placeholder:text-[#AEB3C0] ${
+    `h-11 w-full rounded-md border bg-white px-3 pr-11 text-sm text-[#1F2937] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#2049C7] ${
       errors[field]
         ? "border-[#C43D43] bg-[#FFF5F5]"
-        : "border-[#172033] focus:border-[#2049C7]"
+        : "border-[#D1D5DB]"
     }`;
 
   return (
-    <div className="relative w-full">
-      {/* Security Icon */}
-      <div className="absolute -right-[42px] -top-[78px] z-10 flex size-[53px] rotate-[8deg] items-center justify-center border-2 border-[#172033] bg-[#DCE5FF] shadow-[4px_4px_0px_#172033]">
-        <svg
-          width="26"
-          height="26"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#172033"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 3 19 6v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z" />
-          <path d="m9 12 2 2 4-4" />
-        </svg>
-      </div>
-
-      {/* Progress Steps */}
-      <div className="mb-5 flex items-center justify-between px-1">
-        {[0, 1, 2, 3].map((step, index) => (
-          <div key={step} className="flex flex-1 items-center">
-            <div
-              className={`size-[13px] shrink-0 rotate-45 border-2 ${
-                index < 3
-                  ? "border-[#172033] bg-[#2049C7]"
-                  : "border-[#172033] bg-[#FFD84A]"
-              }`}
-            />
-
-            {index < 3 && (
-              <div className="mx-2 h-px flex-1 border-t border-[#172033]" />
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Heading */}
-      <div>
-        <h1 className="text-[30px] font-bold leading-tight tracking-tight text-[#172033]">
+    <div className="w-full">
+      <div className="mb-7">
+        <h1 className="text-2xl font-bold tracking-tight text-[#1F2937]">
           Create Account
         </h1>
 
-        <div className="mt-2 h-[4px] w-[105px] -rotate-[3deg] rounded-full bg-[#FF8068]" />
+        <p className="mt-2 text-sm text-[#6B7280]">
+          Create a strong password
+        </p>
       </div>
-
-      {/* Subtitle */}
-      <h2 className="mb-5 mt-5 text-base font-bold text-[#2049C7]">
-        Create a strong password
-      </h2>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         {/* Password */}
         <div className="space-y-2">
           <label
             htmlFor="password"
-            className="block font-mono text-[11px] font-semibold text-[#172033]"
+            className="block text-sm font-medium text-[#374151]"
           >
-            Password<span className="text-[#FF8068]">*</span>
+            Password <span className="text-[#C43D43]">*</span>
           </label>
 
           <div className="relative">
-            <div className="absolute left-3 top-1/2 -translate-y-1/2">
-              <LockIcon />
-            </div>
-
             <input
               id="password"
               name="password"
@@ -255,7 +190,7 @@ function CreatePasswordContent() {
                 }));
                 setMessage("");
               }}
-              placeholder="********"
+              placeholder="Enter your password"
               aria-invalid={Boolean(errors.password)}
               className={inputClass("password")}
             />
@@ -263,7 +198,7 @@ function CreatePasswordContent() {
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
-              className="absolute right-3 top-1/2 -translate-y-1/2"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#2049C7]"
               aria-label={showPassword ? "Hide password" : "Show password"}
             >
               <EyeIcon visible={showPassword} />
@@ -271,26 +206,26 @@ function CreatePasswordContent() {
           </div>
 
           {errors.password && (
-            <p className="text-[10px] text-[#C43D43]" role="alert">
+            <p className="text-xs text-[#C43D43]" role="alert">
               {errors.password}
             </p>
           )}
+
+          <p className="text-xs text-[#9CA3AF]">
+            Use at least 8 characters, including uppercase, lowercase, and a number.
+          </p>
         </div>
 
         {/* Confirm Password */}
         <div className="space-y-2">
           <label
             htmlFor="confirmPassword"
-            className="block font-mono text-[11px] font-semibold text-[#172033]"
+            className="block text-sm font-medium text-[#374151]"
           >
-            Confirm Password<span className="text-[#FF8068]">*</span>
+            Confirm Password <span className="text-[#C43D43]">*</span>
           </label>
 
           <div className="relative">
-            <div className="absolute left-3 top-1/2 -translate-y-1/2">
-              <LockIcon />
-            </div>
-
             <input
               id="confirmPassword"
               name="confirmPassword"
@@ -305,7 +240,7 @@ function CreatePasswordContent() {
                 }));
                 setMessage("");
               }}
-              placeholder="********"
+              placeholder="Confirm your password"
               aria-invalid={Boolean(errors.confirmPassword)}
               className={inputClass("confirmPassword")}
             />
@@ -315,7 +250,7 @@ function CreatePasswordContent() {
               onClick={() =>
                 setShowConfirmPassword((prev) => !prev)
               }
-              className="absolute right-3 top-1/2 -translate-y-1/2"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#2049C7]"
               aria-label={
                 showConfirmPassword
                   ? "Hide confirm password"
@@ -327,16 +262,16 @@ function CreatePasswordContent() {
           </div>
 
           {errors.confirmPassword && (
-            <p className="text-[10px] text-[#C43D43]" role="alert">
+            <p className="text-xs text-[#C43D43]" role="alert">
               {errors.confirmPassword}
             </p>
           )}
         </div>
 
-        {/* API Message */}
+        {/* API Error */}
         {message && (
           <p
-            className="text-center text-[10px] text-[#C43D43]"
+            className="rounded-md bg-[#FFF5F5] p-3 text-xs text-[#C43D43]"
             role="alert"
           >
             {message}
@@ -347,7 +282,7 @@ function CreatePasswordContent() {
         <button
           type="submit"
           disabled={isLoading}
-          className="mt-2 h-[44px] w-full border border-[#172033] bg-[#2049C7] text-[12px] font-bold text-white shadow-[4px_4px_0px_#172033] transition hover:bg-[#193EAE] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-11 w-full rounded-md bg-[#2049C7] text-sm font-semibold text-white transition hover:bg-[#193EAE] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isLoading ? "Creating Account..." : "Create Account"}
         </button>

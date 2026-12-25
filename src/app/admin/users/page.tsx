@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -167,27 +166,27 @@ export default function AdminUsersPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-7xl">
+    <div className="mx-auto w-full max-w-7xl text-[#1F2937]">
       {/* Breadcrumb */}
-      <p className="mb-6 text-sm font-medium text-[#172033]">
-        <span className="text-gray-500">Admin</span>
-        <span className="mx-2 text-gray-400">/</span>
-        <span>Users</span>
+      <p className="mb-6 text-sm font-medium text-[#6B7280]">
+        <span>Admin</span>
+        <span className="mx-2 text-[#9CA3AF]">/</span>
+        <span className="text-[#155DFC]">Users</span>
       </p>
 
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[#172033]">
+        <h1 className="text-2xl font-bold tracking-tight text-[#1F2937]">
           Users
         </h1>
 
-        <p className="mt-2 text-sm text-gray-500">
+        <p className="mt-2 text-sm text-[#6B7280]">
           Manage and view all registered users.
         </p>
       </div>
 
       {/* Search and Filters */}
-      <section className="mb-6 rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <section className="mb-6 rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-center gap-3">
           <div className="min-w-0 flex-1">
             <input
@@ -202,14 +201,14 @@ export default function AdminUsersPage() {
                 }
               }}
               placeholder="Search by name, username, or email..."
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-[#172033] outline-none transition placeholder:text-gray-400 focus:border-[#2049C7] focus:ring-2 focus:ring-[#2049C7]/10"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-white px-4 py-3 text-sm text-[#1F2937] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/10"
             />
           </div>
 
           <button
             type="button"
             onClick={handleApplyFilters}
-            className="rounded-lg bg-[#2049C7] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#173BAA]"
+            className="rounded-lg bg-[#155DFC] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#124BD1]"
           >
             Search
           </button>
@@ -217,16 +216,16 @@ export default function AdminUsersPage() {
           <button
             type="button"
             onClick={() => setShowFilters(!showFilters)}
-            className="rounded-lg border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-[#172033] transition hover:bg-gray-50"
+            className="rounded-lg border border-[#E5E7EB] bg-white px-5 py-3 text-sm font-semibold text-[#374151] transition-colors hover:bg-[#F7F8FC]"
           >
             {showFilters ? "Hide Filters" : "Filters"}
           </button>
         </div>
 
         {showFilters && (
-          <div className="mt-5 grid grid-cols-1 gap-4 border-t border-gray-100 pt-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-5 grid grid-cols-1 gap-4 border-t border-[#E5E7EB] pt-5 md:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label className="mb-2 block text-sm font-semibold text-[#172033]">
+              <label className="mb-2 block text-sm font-semibold text-[#374151]">
                 Role
               </label>
 
@@ -235,7 +234,7 @@ export default function AdminUsersPage() {
                 onChange={(event) =>
                   setRoleInput(event.target.value)
                 }
-                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-3 text-sm text-[#172033] outline-none focus:border-[#2049C7]"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-3 text-sm text-[#1F2937] outline-none focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/10"
               >
                 <option value="">All Roles</option>
                 <option value="USER">User</option>
@@ -245,7 +244,7 @@ export default function AdminUsersPage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold text-[#172033]">
+              <label className="mb-2 block text-sm font-semibold text-[#374151]">
                 Immutable
               </label>
 
@@ -254,7 +253,7 @@ export default function AdminUsersPage() {
                 onChange={(event) =>
                   setImmutableInput(event.target.value)
                 }
-                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-3 text-sm text-[#172033] outline-none focus:border-[#2049C7]"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-3 text-sm text-[#1F2937] outline-none focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/10"
               >
                 <option value="">All</option>
                 <option value="true">Locked</option>
@@ -263,7 +262,7 @@ export default function AdminUsersPage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold text-[#172033]">
+              <label className="mb-2 block text-sm font-semibold text-[#374151]">
                 Sort By
               </label>
 
@@ -272,7 +271,7 @@ export default function AdminUsersPage() {
                 onChange={(event) =>
                   setSortByInput(event.target.value)
                 }
-                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-3 text-sm text-[#172033] outline-none focus:border-[#2049C7]"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-3 text-sm text-[#1F2937] outline-none focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/10"
               >
                 <option value="createdAt">Created Date</option>
                 <option value="username">Username</option>
@@ -282,7 +281,7 @@ export default function AdminUsersPage() {
             </div>
 
             <div>
-              <label className="mb-2 block text-sm font-semibold text-[#172033]">
+              <label className="mb-2 block text-sm font-semibold text-[#374151]">
                 Sort Order
               </label>
 
@@ -291,7 +290,7 @@ export default function AdminUsersPage() {
                 onChange={(event) =>
                   setSortOrderInput(event.target.value)
                 }
-                className="w-full rounded-lg border border-gray-300 bg-white px-3 py-3 text-sm text-[#172033] outline-none focus:border-[#2049C7]"
+                className="w-full rounded-lg border border-[#E5E7EB] bg-white px-3 py-3 text-sm text-[#1F2937] outline-none focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/10"
               >
                 <option value="desc">Descending</option>
                 <option value="asc">Ascending</option>
@@ -302,7 +301,7 @@ export default function AdminUsersPage() {
               <button
                 type="button"
                 onClick={handleApplyFilters}
-                className="rounded-lg bg-[#2049C7] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#173BAA]"
+                className="rounded-lg bg-[#155DFC] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#124BD1]"
               >
                 Apply Filters
               </button>
@@ -310,7 +309,7 @@ export default function AdminUsersPage() {
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="rounded-lg border border-gray-300 px-5 py-2.5 text-sm font-semibold text-[#172033] hover:bg-gray-50"
+                className="rounded-lg border border-[#E5E7EB] bg-white px-5 py-2.5 text-sm font-semibold text-[#374151] transition-colors hover:bg-[#F7F8FC]"
               >
                 Reset
               </button>
@@ -321,19 +320,19 @@ export default function AdminUsersPage() {
 
       {/* Error */}
       {error && (
-        <div className="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
+        <div className="mb-5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-4 py-3 text-sm font-medium text-[#DC2626]">
           {error}
         </div>
       )}
 
       {/* Users Table */}
-      <section className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 px-6 py-5">
-          <h2 className="text-lg font-bold text-[#172033]">
+      <section className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E7EB] px-6 py-5">
+          <h2 className="text-lg font-bold text-[#1F2937]">
             All Users
           </h2>
 
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-[#6B7280]">
             Total: {total} users
           </p>
         </div>
@@ -341,7 +340,7 @@ export default function AdminUsersPage() {
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1050px] text-left">
             <thead className="bg-[#F7F8FC]">
-              <tr className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+              <tr className="text-xs font-semibold uppercase tracking-wide text-[#6B7280]">
                 <th className="px-6 py-4">User</th>
                 <th className="px-6 py-4">Username</th>
                 <th className="px-6 py-4">Email</th>
@@ -352,12 +351,12 @@ export default function AdminUsersPage() {
               </tr>
             </thead>
 
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-[#E5E7EB]">
               {loading ? (
                 <tr>
                   <td
                     colSpan={7}
-                    className="px-6 py-12 text-center text-sm text-gray-500"
+                    className="px-6 py-12 text-center text-sm text-[#6B7280]"
                   >
                     Loading users...
                   </td>
@@ -366,7 +365,7 @@ export default function AdminUsersPage() {
                 <tr>
                   <td
                     colSpan={7}
-                    className="px-6 py-12 text-center text-sm text-gray-500"
+                    className="px-6 py-12 text-center text-sm text-[#6B7280]"
                   >
                     No users found.
                   </td>
@@ -375,7 +374,7 @@ export default function AdminUsersPage() {
                 users.map((user) => (
                   <tr
                     key={user.id}
-                    className="transition hover:bg-gray-50"
+                    className="transition-colors hover:bg-[#F7F8FC]"
                   >
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
@@ -386,10 +385,10 @@ export default function AdminUsersPage() {
                             width={40}
                             height={40}
                             unoptimized
-                            className="h-10 w-10 rounded-full border border-gray-200 object-cover"
+                            className="h-10 w-10 rounded-full border border-[#E5E7EB] object-cover"
                           />
                         ) : (
-                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFF4FF] text-sm font-bold text-[#2049C7]">
+                          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EAF2FF] text-sm font-bold text-[#155DFC]">
                             {getFullName(user)
                               .charAt(0)
                               .toUpperCase()}
@@ -397,12 +396,12 @@ export default function AdminUsersPage() {
                         )}
 
                         <div className="min-w-0">
-                          <p className="font-semibold text-[#172033]">
+                          <p className="font-semibold text-[#1F2937]">
                             {getFullName(user)}
                           </p>
 
                           {user.immutable && (
-                            <span className="mt-1 inline-block rounded-full bg-red-50 px-2 py-1 text-xs font-medium text-red-600">
+                            <span className="mt-1 inline-block rounded-full bg-[#FEF2F2] px-2 py-1 text-xs font-medium text-[#DC2626]">
                               Locked
                             </span>
                           )}
@@ -410,14 +409,14 @@ export default function AdminUsersPage() {
                       </div>
                     </td>
 
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td className="px-6 py-4 text-sm text-[#6B7280]">
                       {user.username}
                     </td>
 
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td className="px-6 py-4 text-sm text-[#6B7280]">
                       <div>
                         <p>{user.email}</p>
-                        <p className="mt-1 text-xs text-gray-400">
+                        <p className="mt-1 text-xs text-[#9CA3AF]">
                           {user.emailVerified
                             ? "Verified"
                             : "Not verified"}
@@ -425,7 +424,7 @@ export default function AdminUsersPage() {
                       </div>
                     </td>
 
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td className="px-6 py-4 text-sm text-[#6B7280]">
                       {user.phone || "—"}
                     </td>
 
@@ -433,10 +432,10 @@ export default function AdminUsersPage() {
                       <span
                         className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
                           user.role === "SUPER_ADMIN"
-                            ? "bg-purple-50 text-purple-700"
+                            ? "bg-[#F3E8FF] text-[#7E22CE]"
                             : user.role === "ADMIN"
-                              ? "bg-blue-50 text-blue-700"
-                              : "bg-gray-100 text-gray-600"
+                              ? "bg-[#EAF2FF] text-[#155DFC]"
+                              : "bg-[#F3F4F6] text-[#4B5563]"
                         }`}
                       >
                         {user.role.replace("_", " ")}
@@ -447,15 +446,15 @@ export default function AdminUsersPage() {
                       <span
                         className={`inline-block rounded-full px-3 py-1 text-xs font-semibold ${
                           user.immutable
-                            ? "bg-red-50 text-red-600"
-                            : "bg-green-50 text-green-700"
+                            ? "bg-[#FEF2F2] text-[#DC2626]"
+                            : "bg-[#ECFDF5] text-[#047857]"
                         }`}
                       >
                         {user.immutable ? "Locked" : "Active"}
                       </span>
                     </td>
 
-                    <td className="px-6 py-4 text-sm text-gray-600">
+                    <td className="px-6 py-4 text-sm text-[#6B7280]">
                       {formatDate(user.createdAt)}
                     </td>
                   </tr>
@@ -466,8 +465,8 @@ export default function AdminUsersPage() {
         </div>
 
         {/* Pagination */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-gray-100 px-6 py-5">
-          <p className="text-sm text-gray-500">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5E7EB] px-6 py-5">
+          <p className="text-sm text-[#6B7280]">
             Page {page} of {totalPages}
           </p>
 
@@ -479,7 +478,7 @@ export default function AdminUsersPage() {
                 setLoading(true);
                 setPage((current) => current - 1);
               }}
-              className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-[#172033] transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-medium text-[#374151] transition-colors hover:bg-[#F7F8FC] disabled:cursor-not-allowed disabled:opacity-40"
             >
               Previous
             </button>
@@ -491,7 +490,7 @@ export default function AdminUsersPage() {
                 setLoading(true);
                 setPage((current) => current + 1);
               }}
-              className="rounded-lg border border-gray-300 px-4 py-2 text-sm font-medium text-[#172033] transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-2 text-sm font-medium text-[#374151] transition-colors hover:bg-[#F7F8FC] disabled:cursor-not-allowed disabled:opacity-40"
             >
               Next
             </button>

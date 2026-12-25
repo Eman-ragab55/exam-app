@@ -258,7 +258,7 @@ function ExamContent() {
   if (isLoading) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <p className="font-semibold text-[#2049C7]">
+        <p className="font-semibold text-[#155DFC]">
           Loading exam questions...
         </p>
       </div>
@@ -268,14 +268,14 @@ function ExamContent() {
   // Error
   if (error || !exam || questions.length === 0) {
     return (
-      <div className="border-2 border-red-500 bg-red-50 p-8 text-center">
+      <div className="border-2 border-red-300 bg-red-50 p-8 text-center">
         <p className="font-semibold text-red-600">
           {error || "Unable to load exam."}
         </p>
 
         <Link
           href="/diplomas"
-          className="mt-5 inline-flex border-2 border-[#172033] bg-[#2049C7] px-5 py-2 font-bold text-white shadow-[3px_3px_0_#172033]"
+          className="mt-5 inline-flex border-2 border-[#155DFC] bg-[#155DFC] px-5 py-2 font-bold text-white shadow-[3px_3px_0_#D1D5DB] transition-colors hover:bg-[#124BD1]"
         >
           Back to Diplomas
         </Link>
@@ -289,14 +289,14 @@ function ExamContent() {
   return (
     <div className="min-h-screen">
       {/* Breadcrumb */}
-      <p className="mb-5 font-mono text-xs text-[#172033]">
-        <Link href="/diplomas" className="hover:text-[#2049C7]">
+      <p className="mb-5 font-mono text-xs text-[#6B7280]">
+        <Link href="/diplomas" className="hover:text-[#155DFC]">
           Diplomas
         </Link>
         {" / "}
         <Link
           href={`/diplomas/${exam.diplomaId}`}
-          className="hover:text-[#2049C7]"
+          className="hover:text-[#155DFC]"
         >
           {exam.diploma?.title || "Diploma"}
         </Link>
@@ -309,12 +309,12 @@ function ExamContent() {
         <Link
           href={`/diplomas/${exam.diplomaId}`}
           aria-label="Back to exams"
-          className="flex h-10 w-12 shrink-0 items-center justify-center border-2 border-[#172033] bg-white text-2xl text-[#172033] shadow-[3px_3px_0_#172033] hover:bg-[#FFD84A]"
+          className="flex h-10 w-12 shrink-0 items-center justify-center border-2 border-[#E5E7EB] bg-white text-2xl text-[#1F2937] shadow-[3px_3px_0_#D1D5DB] transition-colors hover:bg-[#EAF2FF]"
         >
           ‹
         </Link>
 
-        <div className="flex min-h-[42px] flex-1 items-center gap-3 border-2 border-[#172033] bg-[#2049C7] px-4 py-2 shadow-[4px_4px_0_#172033]">
+        <div className="flex min-h-[42px] flex-1 items-center gap-3 border-2 border-[#155DFC] bg-[#155DFC] px-4 py-2 shadow-[4px_4px_0_#D1D5DB]">
           <span className="text-lg text-white">◉</span>
 
           <h1 className="text-base font-extrabold text-white sm:text-xl">
@@ -324,34 +324,34 @@ function ExamContent() {
       </div>
 
       {/* Exam Information */}
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-2 border-[#172033] bg-white p-3 shadow-[3px_3px_0_#172033]">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4 border-2 border-[#E5E7EB] bg-white p-3 shadow-[3px_3px_0_#D1D5DB]">
         <div className="min-w-0 flex-1">
-          <p className="mb-1 text-[10px] font-bold text-gray-500">
+          <p className="mb-1 text-[10px] font-bold text-[#9CA3AF]">
             {exam.diploma?.title || "Exam"} - Quiz
           </p>
 
-          <p className="text-xs font-extrabold text-[#172033]">
+          <p className="text-xs font-extrabold text-[#1F2937]">
             Question {currentIndex + 1} of {questions.length}
           </p>
 
           {/* Progress Bar */}
-          <div className="mt-2 h-2 overflow-hidden border border-[#172033] bg-[#DCE5FF]">
+          <div className="mt-2 h-2 overflow-hidden border border-[#D1D5DB] bg-[#EAF2FF]">
             <div
-              className="h-full bg-[#2049C7] transition-all duration-300"
+              className="h-full bg-[#155DFC] transition-all duration-300"
               style={{ width: `${progress}%` }}
             />
           </div>
 
-          <p className="mt-1 text-[10px] text-gray-500">
+          <p className="mt-1 text-[10px] text-[#9CA3AF]">
             {answeredCount} of {questions.length} answered
           </p>
         </div>
 
         {/* Timer */}
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-[4px] border-[#2049C7] bg-white">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-[4px] border-[#155DFC] bg-white">
           <span
             className={`font-mono text-[11px] font-extrabold ${
-              isTimeExpired ? "text-red-600" : "text-[#172033]"
+              isTimeExpired ? "text-red-600" : "text-[#1F2937]"
             }`}
           >
             {formatTime(secondsLeft ?? 0)}
@@ -361,14 +361,14 @@ function ExamContent() {
 
       {/* Time Warning */}
       {isTimeExpired && (
-        <div className="mb-4 border-2 border-red-500 bg-red-50 p-3 text-center text-sm font-bold text-red-600">
+        <div className="mb-4 border-2 border-red-300 bg-red-50 p-3 text-center text-sm font-bold text-red-600">
           Time is up! Please complete any unanswered questions to submit your exam.
         </div>
       )}
 
       {/* Question */}
-      <div className="border-2 border-[#172033] bg-white p-4 shadow-[4px_4px_0_#172033] sm:p-5">
-        <h2 className="mb-4 text-base font-extrabold text-[#2049C7] sm:text-lg">
+      <div className="border-2 border-[#E5E7EB] bg-white p-4 shadow-[4px_4px_0_#D1D5DB] sm:p-5">
+        <h2 className="mb-4 text-base font-extrabold text-[#155DFC] sm:text-lg">
           {currentQuestion.text}
         </h2>
 
@@ -388,15 +388,15 @@ function ExamContent() {
                     answer.id
                   )
                 }
-                className={`flex w-full items-center gap-3 border-2 border-[#172033] px-3 py-2.5 text-left transition-colors ${
+                className={`flex w-full items-center gap-3 border-2 border-[#E5E7EB] px-3 py-2.5 text-left transition-colors ${
                   isSelected
-                    ? "bg-[#FFF0A6]"
-                    : "bg-white hover:bg-[#FFF9DF]"
+                    ? "bg-[#EAF2FF] border-[#155DFC]"
+                    : "bg-white hover:bg-[#F7F8FC]"
                 }`}
               >
                 <span
-                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-[#172033] ${
-                    isSelected ? "bg-[#2049C7]" : "bg-white"
+                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-[#9CA3AF] ${
+                    isSelected ? "bg-[#155DFC] border-[#155DFC]" : "bg-white"
                   }`}
                 >
                   {isSelected && (
@@ -404,11 +404,11 @@ function ExamContent() {
                   )}
                 </span>
 
-                <span className="min-w-0 flex-1 text-xs font-semibold text-[#172033] sm:text-sm">
+                <span className="min-w-0 flex-1 text-xs font-semibold text-[#1F2937] sm:text-sm">
                   {answer.text}
                 </span>
 
-                <span className="text-[10px] text-gray-400">
+                <span className="text-[10px] text-[#9CA3AF]">
                   {String.fromCharCode(65 + index)}
                 </span>
               </button>
@@ -418,7 +418,7 @@ function ExamContent() {
 
         {/* Submission Error */}
         {submitError && (
-          <div className="mt-4 border-2 border-red-500 bg-red-50 p-3 text-xs font-semibold text-red-600">
+          <div className="mt-4 border-2 border-red-300 bg-red-50 p-3 text-xs font-semibold text-red-600">
             {submitError}
           </div>
         )}
@@ -432,7 +432,7 @@ function ExamContent() {
               setCurrentIndex((previous) => previous - 1);
               setSubmitError("");
             }}
-            className="border-2 border-[#172033] bg-[#F3F3F3] px-6 py-3 text-xs font-extrabold text-[#172033] shadow-[3px_3px_0_#172033] disabled:cursor-not-allowed disabled:opacity-40"
+            className="border-2 border-[#E5E7EB] bg-[#F7F8FC] px-6 py-3 text-xs font-extrabold text-[#1F2937] shadow-[3px_3px_0_#D1D5DB] transition-colors hover:bg-[#EAF2FF] disabled:cursor-not-allowed disabled:opacity-40"
           >
             ‹ Previous
           </button>
@@ -442,7 +442,7 @@ function ExamContent() {
               type="button"
               disabled={isSubmitting}
               onClick={handleSubmit}
-              className="border-2 border-[#172033] bg-[#2049C7] px-8 py-3 text-xs font-extrabold text-white shadow-[3px_3px_0_#172033] hover:bg-[#173BAA] disabled:cursor-not-allowed disabled:opacity-60"
+              className="border-2 border-[#155DFC] bg-[#155DFC] px-8 py-3 text-xs font-extrabold text-white shadow-[3px_3px_0_#D1D5DB] transition-colors hover:bg-[#124BD1] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? "SUBMITTING..." : "SUBMIT EXAM"}
             </button>
@@ -453,7 +453,7 @@ function ExamContent() {
                 setCurrentIndex((previous) => previous + 1);
                 setSubmitError("");
               }}
-              className="border-2 border-[#172033] bg-[#2049C7] px-8 py-3 text-xs font-extrabold text-white shadow-[3px_3px_0_#172033] hover:bg-[#173BAA]"
+              className="border-2 border-[#155DFC] bg-[#155DFC] px-8 py-3 text-xs font-extrabold text-white shadow-[3px_3px_0_#D1D5DB] transition-colors hover:bg-[#124BD1]"
             >
               Next ›
             </button>
@@ -469,7 +469,7 @@ export default function TakeExamPage() {
     <Suspense
       fallback={
         <div className="flex min-h-[400px] items-center justify-center">
-          <p className="font-semibold text-[#2049C7]">
+          <p className="font-semibold text-[#155DFC]">
             Loading exam...
           </p>
         </div>

@@ -63,23 +63,21 @@ export default function RegisterPage() {
     }
   };
 
+  const inputClass = `h-[44px] w-full border bg-white px-3 text-sm text-[#172033] outline-none transition placeholder:text-[#9CA3AF]`;
+
   return (
     <div className="w-full">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-[#1F2937]">
+      <div className="mb-9">
+        <h1 className="text-[28px] font-bold tracking-tight text-[#172033]">
           Create Account
         </h1>
-
-        <p className="mt-2 text-sm text-[#6B7280]">
-          Let&apos;s get started with your account.
-        </p>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="space-y-7">
         <div className="space-y-2">
           <label
             htmlFor="email"
-            className="block text-sm font-medium text-[#374151]"
+            className="block text-xs font-semibold text-[#172033]"
           >
             Email
           </label>
@@ -100,44 +98,53 @@ export default function RegisterPage() {
               setApiError("");
             }}
             onBlur={() => setEmailError(validateEmail(email))}
-            placeholder="Enter your email"
+            placeholder="user@example.com"
+            autoComplete="email"
             aria-invalid={Boolean(emailError)}
             aria-describedby={emailError ? "email-error" : undefined}
-            className={`w-full rounded-md border px-4 py-3 text-sm text-[#1F2937] outline-none transition placeholder:text-[#9CA3AF]
-              ${
-                emailError
-                  ? "border-red-500 focus:ring-2 focus:ring-red-100"
-                  : "border-[#E5E7EB] focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/10"
-              }`}
+            className={`${inputClass} ${
+              emailError
+                ? "border-[#C43D43] bg-[#FFF5F5] focus:ring-1 focus:ring-[#C43D43]"
+                : "border-[#D1D5DB] focus:border-[#2049C7] focus:ring-1 focus:ring-[#2049C7]"
+            }`}
           />
 
           {emailError && (
-            <p id="email-error" className="text-xs text-red-500" role="alert">
+            <p
+              id="email-error"
+              className="text-xs font-medium text-[#C43D43]"
+              role="alert"
+            >
               {emailError}
             </p>
           )}
         </div>
 
         {apiError && (
-          <p className="text-xs text-red-500" role="alert">
+          <div
+            className="border border-[#C43D43] bg-[#FFF0F0] px-3 py-3 text-xs font-medium text-[#A83238]"
+            role="alert"
+          >
             {apiError}
-          </p>
+          </div>
         )}
 
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full rounded-md bg-[#155DFC] py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-full border border-[#172033] bg-[#2049C7] py-3 text-sm font-semibold text-white shadow-[3px_4px_0px_#172033] transition hover:bg-[#193EAE] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isLoading ? "Sending Code..." : "Next"}
         </button>
       </form>
 
-      <p className="mt-6 text-center text-sm text-[#6B7280]">
+      <div className="my-6 border-t border-dashed border-[#D1D5DB]" />
+
+      <p className="text-center text-xs text-[#374151]">
         Already have an account?{" "}
         <Link
           href="/login"
-          className="font-semibold text-[#155DFC] hover:underline"
+          className="font-semibold text-[#2049C7] hover:underline"
         >
           Login
         </Link>

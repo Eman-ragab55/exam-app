@@ -113,8 +113,8 @@ function DiplomaExamsContent() {
   return (
     <div className="min-h-screen">
       {/* Breadcrumb */}
-      <p className="mb-5 font-mono text-xs text-[#172033]">
-        <Link href="/diplomas" className="hover:text-[#2049C7]">
+      <p className="mb-5 font-mono text-xs text-[#6B7280]">
+        <Link href="/diplomas" className="transition-colors hover:text-[#155DFC]">
           Diplomas
         </Link>
         {" / "}
@@ -127,12 +127,12 @@ function DiplomaExamsContent() {
         <Link
           href="/diplomas"
           aria-label="Back to diplomas"
-          className="flex h-10 w-12 items-center justify-center border-2 border-[#172033] bg-white text-2xl text-[#172033] shadow-[3px_3px_0_#172033] hover:bg-[#FFD84A]"
+          className="flex h-10 w-12 items-center justify-center border-2 border-[#E5E7EB] bg-white text-2xl text-[#1F2937] shadow-[3px_3px_0_#D1D5DB] transition-colors hover:bg-[#EAF2FF]"
         >
           ‹
         </Link>
 
-        <div className="flex min-h-[42px] flex-1 items-center gap-3 border-2 border-[#172033] bg-[#2049C7] px-4 py-2 shadow-[4px_4px_0_#172033]">
+        <div className="flex min-h-[42px] flex-1 items-center gap-3 border-2 border-[#155DFC] bg-[#155DFC] px-4 py-2 shadow-[4px_4px_0_#D1D5DB]">
           <span className="text-xl text-white">▣</span>
 
           <h1 className="text-lg font-extrabold text-white sm:text-xl">
@@ -144,7 +144,7 @@ function DiplomaExamsContent() {
       {/* Loading */}
       {isLoading && (
         <div className="flex min-h-[250px] items-center justify-center">
-          <p className="font-semibold text-[#2049C7]">
+          <p className="font-semibold text-[#155DFC]">
             Loading exams...
           </p>
         </div>
@@ -152,12 +152,12 @@ function DiplomaExamsContent() {
 
       {/* Error */}
       {!isLoading && error && (
-        <div className="border-2 border-red-500 bg-red-50 p-5 text-center">
+        <div className="border-2 border-red-300 bg-red-50 p-5 text-center">
           <p className="font-semibold text-red-600">{error}</p>
 
           <button
             onClick={() => window.location.reload()}
-            className="mt-4 border-2 border-[#172033] bg-[#2049C7] px-5 py-2 text-sm font-bold text-white shadow-[3px_3px_0_#172033]"
+            className="mt-4 border-2 border-[#155DFC] bg-[#155DFC] px-5 py-2 text-sm font-bold text-white shadow-[3px_3px_0_#D1D5DB] transition-colors hover:bg-[#124BD1]"
           >
             Try Again
           </button>
@@ -170,10 +170,10 @@ function DiplomaExamsContent() {
           {exams.map((exam) => (
             <div
               key={exam.id}
-              className="group relative flex flex-col gap-4 border-2 border-[#172033] bg-white p-3 shadow-[4px_4px_0_#172033] transition-colors hover:bg-[#FFF3B0] sm:flex-row sm:items-start"
+              className="group relative flex flex-col gap-4 border-2 border-[#E5E7EB] bg-white p-3 shadow-[4px_4px_0_#D1D5DB] transition-colors hover:bg-[#F3F7FF] sm:flex-row sm:items-start"
             >
               {/* Exam Image */}
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden border-2 border-[#172033] bg-[#DCE5FF] text-sm font-extrabold text-[#172033] shadow-[2px_2px_0_#172033]">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden border-2 border-[#E5E7EB] bg-[#EAF2FF] text-sm font-extrabold text-[#1F2937] shadow-[2px_2px_0_#D1D5DB]">
                 {exam.image ? (
                   <Image
                     src={exam.image}
@@ -191,11 +191,11 @@ function DiplomaExamsContent() {
               {/* Exam Information */}
               <div className="min-w-0 flex-1">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-3">
-                  <h2 className="text-lg font-extrabold text-[#2049C7]">
+                  <h2 className="text-lg font-extrabold text-[#155DFC]">
                     {exam.title}
                   </h2>
 
-                  <div className="flex items-center gap-4 text-[11px] font-semibold text-[#172033]">
+                  <div className="flex items-center gap-4 text-[11px] font-semibold text-[#6B7280]">
                     <span>
                       ◉ {exam.questionsCount} Questions
                     </span>
@@ -206,14 +206,14 @@ function DiplomaExamsContent() {
                   </div>
                 </div>
 
-                <p className="text-xs leading-relaxed text-[#172033]">
+                <p className="text-xs leading-relaxed text-[#6B7280]">
                   {exam.description}
                 </p>
 
                 <div className="mt-4 flex justify-end">
                   <Link
                     href={`/exams/${exam.id}`}
-                    className="flex items-center gap-3 border-2 border-[#172033] bg-[#2049C7] px-5 py-2 text-xs font-extrabold text-white shadow-[3px_3px_0_#172033] hover:bg-[#173BAA]"
+                    className="flex items-center gap-3 border-2 border-[#155DFC] bg-[#155DFC] px-5 py-2 text-xs font-extrabold text-white shadow-[3px_3px_0_#D1D5DB] transition-colors hover:bg-[#124BD1]"
                   >
                     START <span>→</span>
                   </Link>
@@ -226,8 +226,8 @@ function DiplomaExamsContent() {
 
       {/* Empty State */}
       {!isLoading && !error && exams.length === 0 && (
-        <div className="border-2 border-dashed border-gray-400 p-10 text-center">
-          <p className="font-semibold text-[#172033]">
+        <div className="border-2 border-dashed border-[#D1D5DB] p-10 text-center">
+          <p className="font-semibold text-[#1F2937]">
             No exams available for this diploma.
           </p>
         </div>
@@ -235,8 +235,8 @@ function DiplomaExamsContent() {
 
       {/* End of List */}
       {!isLoading && !error && exams.length > 0 && (
-        <div className="mt-6 border-t-2 border-dashed border-gray-300 py-5 text-center">
-          <p className="font-mono text-xs text-[#172033]">
+        <div className="mt-6 border-t-2 border-dashed border-[#E5E7EB] py-5 text-center">
+          <p className="font-mono text-xs text-[#6B7280]">
             End of list
           </p>
         </div>
@@ -250,7 +250,7 @@ export default function DiplomaExamsPage() {
     <Suspense
       fallback={
         <div className="flex min-h-[250px] items-center justify-center">
-          <p className="font-semibold text-[#2049C7]">
+          <p className="font-semibold text-[#155DFC]">
             Loading exams...
           </p>
         </div>

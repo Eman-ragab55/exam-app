@@ -1,14 +1,15 @@
 
+
 "use client";
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 const inputClass =
-  "h-[48px] w-full border-2 border-[#172033] bg-white px-4 pr-12 text-sm text-[#172033] outline-none focus:border-[#2049C7]";
+  "h-[48px] w-full rounded-lg border border-[#E5E7EB] bg-white px-4 pr-12 text-sm text-[#1F2937] outline-none transition focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/10";
 
 const labelClass =
-  "mb-2 block text-sm font-semibold text-[#172033]";
+  "mb-2 block text-sm font-semibold text-[#1F2937]";
 
 interface PasswordFieldProps {
   id: string;
@@ -34,7 +35,7 @@ function PasswordField({
       </label>
 
       <div className="relative">
-        <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-lg text-[#374151]">
+        <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-lg text-[#6B7280]">
           ♙
         </span>
 
@@ -51,7 +52,7 @@ function PasswordField({
         <button
           type="button"
           onClick={onToggle}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-lg text-[#374151]"
+          className="absolute right-3 top-1/2 -translate-y-1/2 text-lg text-[#6B7280] transition hover:text-[#155DFC]"
           aria-label={visible ? "Hide password" : "Show password"}
         >
           {visible ? "◉" : "◉̸"}
@@ -131,18 +132,18 @@ export default function ChangePasswordPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#F5F6FC] px-5 py-8 md:px-8">
+    <main className="min-h-screen bg-[#F7F8FC] px-5 py-8 md:px-8">
       <div className="mx-auto max-w-[1200px]">
         <p className="mb-4 text-xs text-[#6B7280]">
           <button
             type="button"
             onClick={() => router.push("/account")}
-            className="hover:text-[#2049C7]"
+            className="transition hover:text-[#155DFC]"
           >
             Account
           </button>
           <span className="mx-2">/</span>
-          <span className="font-semibold text-[#2049C7]">
+          <span className="font-semibold text-[#155DFC]">
             Change Password
           </span>
         </p>
@@ -151,25 +152,25 @@ export default function ChangePasswordPage() {
           <button
             type="button"
             onClick={() => router.push("/account")}
-            className="flex h-12 w-12 items-center justify-center border-2 border-[#172033] bg-white text-2xl text-[#172033] shadow-[4px_4px_0_#172033]"
+            className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-2xl text-[#1F2937] shadow-sm transition hover:border-[#155DFC] hover:text-[#155DFC]"
             aria-label="Back to account"
           >
             ‹
           </button>
 
-          <div className="flex h-14 flex-1 items-center gap-3 border-2 border-[#172033] bg-[#2049C7] px-5 text-xl font-bold text-white shadow-[4px_4px_0_#172033]">
+          <div className="flex h-14 flex-1 items-center gap-3 rounded-xl bg-[#155DFC] px-5 text-xl font-bold text-white shadow-sm">
             <span aria-hidden="true">◎</span>
             Account Settings
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[200px_minmax(0,1fr)]">
-          <aside className="flex flex-col justify-between border-2 border-[#172033] bg-white p-4 shadow-[5px_5px_0_#172033]">
+          <aside className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm">
             <div className="space-y-3">
               <button
                 type="button"
                 onClick={() => router.push("/account")}
-                className="flex h-12 w-full items-center gap-3 border-2 border-transparent px-3 text-left text-sm font-semibold text-[#172033] hover:border-[#172033] hover:bg-[#EFF6FF]"
+                className="flex h-12 w-full items-center gap-3 rounded-lg border border-transparent px-3 text-left text-sm font-semibold text-[#1F2937] transition hover:border-[#E5E7EB] hover:bg-[#F7F8FC]"
               >
                 <span aria-hidden="true">◎</span>
                 Profile
@@ -177,7 +178,7 @@ export default function ChangePasswordPage() {
 
               <button
                 type="button"
-                className="flex h-12 w-full items-center gap-3 border-2 border-[#172033] bg-[#FFD84A] px-3 text-left text-sm font-semibold text-[#172033]"
+                className="flex h-12 w-full items-center gap-3 rounded-lg border border-[#155DFC]/20 bg-[#EAF2FF] px-3 text-left text-sm font-semibold text-[#155DFC]"
               >
                 <span aria-hidden="true">♙</span>
                 Change Password
@@ -185,7 +186,7 @@ export default function ChangePasswordPage() {
             </div>
           </aside>
 
-          <section className="border-2 border-[#172033] bg-white p-5 shadow-[5px_5px_0_#172033] md:p-6">
+          <section className="rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-sm md:p-6">
             <form onSubmit={handleSubmit} className="space-y-5">
               <PasswordField
                 id="currentPassword"
@@ -196,7 +197,7 @@ export default function ChangePasswordPage() {
                 onToggle={() => setShowCurrent(!showCurrent)}
               />
 
-              <div className="border-t border-dashed border-[#9CA3AF]" />
+              <div className="border-t border-dashed border-[#E5E7EB]" />
 
               <PasswordField
                 id="newPassword"
@@ -217,13 +218,13 @@ export default function ChangePasswordPage() {
               />
 
               {error && (
-                <p className="border-2 border-[#C43D43] bg-[#FCEBEC] px-4 py-3 text-sm font-medium text-[#C43D43]">
+                <p className="rounded-lg border border-[#E05260]/30 bg-[#FCEBEC] px-4 py-3 text-sm font-medium text-[#C43D43]">
                   {error}
                 </p>
               )}
 
               {message && (
-                <p className="border-2 border-[#75D8AA] bg-[#EAF8F0] px-4 py-3 text-sm font-medium text-[#176B45]">
+                <p className="rounded-lg border border-[#16A36A]/30 bg-[#EAF8F0] px-4 py-3 text-sm font-medium text-[#176B45]">
                   {message}
                 </p>
               )}
@@ -231,7 +232,7 @@ export default function ChangePasswordPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="h-12 w-full border-2 border-[#172033] bg-[#2049C7] font-semibold text-white shadow-[4px_4px_0_#172033] hover:bg-[#193DAA] disabled:cursor-not-allowed disabled:opacity-60"
+                className="h-12 w-full rounded-lg bg-[#155DFC] font-semibold text-white shadow-sm transition hover:bg-[#124BD1] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {loading ? "Updating..." : "Update Password"}
               </button>

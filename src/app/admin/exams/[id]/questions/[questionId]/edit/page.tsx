@@ -1,6 +1,5 @@
-
 "use client";
-
+console.log("EDIT QUESTION PAGE LOADED");
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -127,7 +126,10 @@ export default function EditQuestionPage() {
       const updated = current.filter((_, i) => i !== index);
 
       if (!updated.some((answer) => answer.isCorrect)) {
-        updated[0].isCorrect = true;
+        return updated.map((answer, i) => ({
+          ...answer,
+          isCorrect: i === 0,
+        }));
       }
 
       return updated;
@@ -190,32 +192,42 @@ export default function EditQuestionPage() {
     }
   };
 
+  const inputClass =
+    "w-full rounded-lg border border-[#E5E7EB] bg-white px-4 py-3 text-sm text-[#172033] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#2049C7] focus:ring-2 focus:ring-[#2049C7]/10";
+
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#F7F8FC] p-8 text-center text-gray-500">
-        Loading question...
+      <div className="min-h-screen bg-[#F7F8FC] p-8">
+        <div className="mx-auto max-w-4xl rounded-xl border border-[#E5E7EB] bg-white p-10 text-center">
+          <p className="text-sm font-medium text-[#6B7280]">
+            Loading question...
+          </p>
+        </div>
       </div>
     );
   }
 
   if (error && !answers.length) {
     return (
-      <div className="min-h-screen bg-[#F7F8FC] p-8">
-        <div className="mx-auto max-w-3xl rounded-xl border border-red-200 bg-white p-6 text-center">
-          <p className="text-red-600">{error}</p>
+      <div className="min-h-screen bg-[#F7F8FC] p-6 md:p-8">
+        <div className="mx-auto max-w-4xl rounded-xl border border-[#E5E7EB] bg-white p-8 text-center">
+          <p className="text-sm text-[#C43D43]">{error}</p>
+
           <button
+            type="button"
             onClick={() => {
               setLoading(true);
               setRetryCount((count) => count + 1);
             }}
-            className="mt-4 rounded-lg bg-[#2049C7] px-4 py-2 text-sm font-medium text-white"
+            className="mt-5 rounded-lg bg-[#2049C7] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#173BAA]"
           >
             Try Again
           </button>
+
           <div className="mt-4">
             <Link
               href={`/admin/exams/${examId}/questions`}
-              className="text-sm text-[#2049C7]"
+              className="text-sm font-medium text-[#2049C7] hover:underline"
             >
               Back to Questions
             </Link>
@@ -227,131 +239,166 @@ export default function EditQuestionPage() {
 
   return (
     <div className="min-h-screen bg-[#F7F8FC] p-6 md:p-8">
-      <div className="mx-auto max-w-3xl">
-        <div className="mb-6 flex flex-wrap items-center gap-2 text-sm text-gray-500">
-          <Link href="/admin" className="hover:text-[#2049C7]">
+      <div className="mx-auto max-w-4xl">
+        {/* Breadcrumb */}
+        <div className="mb-6 flex flex-wrap items-center gap-2 text-sm text-[#6B7280]">
+          <Link href="/admin" className="transition hover:text-[#2049C7]">
             Admin
           </Link>
+
           <span>/</span>
-          <Link href="/admin/exams" className="hover:text-[#2049C7]">
+
+          <Link
+            href="/admin/exams"
+            className="transition hover:text-[#2049C7]"
+          >
             Exams
           </Link>
+
           <span>/</span>
+
           <Link
             href={`/admin/exams/${examId}/questions`}
-            className="hover:text-[#2049C7]"
+            className="transition hover:text-[#2049C7]"
           >
             Questions
           </Link>
+
           <span>/</span>
-          <span className="font-medium text-[#172033]">Edit</span>
+
+          <span className="font-semibold text-[#172033]">
+            Edit Question
+          </span>
         </div>
 
+        {/* Page Header */}
         <div className="mb-6">
           <h1 className="text-2xl font-bold text-[#172033]">
             Edit Question
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+
+          <p className="mt-1 text-sm text-[#6B7280]">
             Update the question and its answer choices.
           </p>
         </div>
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-6 rounded-xl border border-gray-200 bg-white p-6"
+          className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white"
         >
-          <div>
-            <label className="mb-2 block text-sm font-semibold text-[#172033]">
-              Question Text
-            </label>
-            <textarea
-              value={question}
-              onChange={(e) => setQuestion(e.target.value)}
-              rows={4}
-              placeholder="Enter your question..."
-              className="w-full resize-y rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#2049C7]"
-            />
+          {/* Section Header */}
+          <div className="border-b border-[#E5E7EB] bg-[#F9FAFB] px-6 py-4">
+            <h2 className="text-base font-semibold text-[#172033]">
+              Question Information
+            </h2>
           </div>
 
-          <div>
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="text-base font-semibold text-[#172033]">
-                  Answer Choices
-                </h2>
-                <p className="mt-1 text-xs text-gray-500">
-                  Select exactly one correct answer.
-                </p>
+          <div className="space-y-7 p-6">
+            {/* Question Text */}
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-[#172033]">
+                Question Text
+              </label>
+
+              <textarea
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                rows={4}
+                placeholder="Enter your question..."
+                className={`${inputClass} resize-y`}
+              />
+            </div>
+
+            {/* Answer Choices */}
+            <div>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-base font-semibold text-[#172033]">
+                    Answer Choices
+                  </h2>
+
+                  <p className="mt-1 text-xs text-[#6B7280]">
+                    Select exactly one correct answer.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={addAnswer}
+                  className="inline-flex h-10 items-center justify-center rounded-md border border-[#2049C7] px-4 text-sm font-semibold text-[#2049C7] transition hover:bg-[#DCE5FF]"
+                >
+                  + Add Answer
+                </button>
               </div>
 
-              <button
-                type="button"
-                onClick={addAnswer}
-                className="rounded-lg border border-[#2049C7] px-4 py-2 text-sm font-medium text-[#2049C7] hover:bg-blue-50"
-              >
-                + Add Answer
-              </button>
-            </div>
-
-            <div className="space-y-3">
-              {answers.map((answer, index) => (
-                <div
-                  key={answer.id || index}
-                  className="flex flex-wrap items-center gap-3 rounded-lg border border-gray-200 p-3"
-                >
-                  <input
-                    type="radio"
-                    name="correctAnswer"
-                    checked={answer.isCorrect}
-                    onChange={() => handleCorrectChange(index)}
-                    className="h-4 w-4 accent-[#2049C7]"
-                    aria-label={`Mark answer ${index + 1} as correct`}
-                  />
-
-                  <div className="min-w-0 flex-1">
-                    <label className="mb-1 block text-xs font-medium text-gray-500">
-                      Answer {index + 1}
-                      {answer.isCorrect && (
-                        <span className="ml-2 text-green-600">
-                          Correct Answer
-                        </span>
-                      )}
-                    </label>
-
-                    <input
-                      type="text"
-                      value={answer.text}
-                      onChange={(e) =>
-                        handleAnswerChange(index, e.target.value)
-                      }
-                      placeholder={`Enter answer ${index + 1}...`}
-                      className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-[#2049C7]"
-                    />
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => removeAnswer(index)}
-                    disabled={answers.length <= 2}
-                    className="rounded-lg px-3 py-2 text-sm text-red-500 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-30"
+              <div className="space-y-3">
+                {answers.map((answer, index) => (
+                  <div
+                    key={answer.id || index}
+                    className={`flex flex-wrap items-center gap-3 rounded-lg border p-4 transition ${
+                      answer.isCorrect
+                        ? "border-[#75D8AA] bg-[#75D8AA]/5"
+                        : "border-[#E5E7EB] bg-white"
+                    }`}
                   >
-                    Remove
-                  </button>
-                </div>
-              ))}
+                    <input
+                      type="radio"
+                      name="correctAnswer"
+                      checked={answer.isCorrect}
+                      onChange={() => handleCorrectChange(index)}
+                      className="h-4 w-4 accent-[#2049C7]"
+                      aria-label={`Mark answer ${index + 1} as correct`}
+                    />
+
+                    <div className="min-w-0 flex-1">
+                      <div className="mb-2 flex flex-wrap items-center gap-2">
+                        <label className="text-xs font-semibold text-[#6B7280]">
+                          Answer {index + 1}
+                        </label>
+
+                        {answer.isCorrect && (
+                          <span className="rounded-full bg-[#75D8AA]/20 px-2.5 py-1 text-[11px] font-semibold text-[#176B45]">
+                            Correct Answer
+                          </span>
+                        )}
+                      </div>
+
+                      <input
+                        type="text"
+                        value={answer.text}
+                        onChange={(e) =>
+                          handleAnswerChange(index, e.target.value)
+                        }
+                        placeholder={`Enter answer ${index + 1}...`}
+                        className={inputClass}
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => removeAnswer(index)}
+                      disabled={answers.length <= 2}
+                      className="rounded-md px-3 py-2 text-sm font-medium text-[#C43D43] transition hover:bg-[#C43D43]/10 disabled:cursor-not-allowed disabled:opacity-30"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                ))}
+              </div>
             </div>
+
+            {error && (
+              <div className="rounded-lg border border-[#C43D43]/20 bg-[#C43D43]/5 p-3 text-sm text-[#C43D43]">
+                {error}
+              </div>
+            )}
           </div>
 
-          {error && (
-            <div className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-600">
-              {error}
-            </div>
-          )}
-
-          <div className="flex flex-wrap justify-end gap-3 border-t border-gray-100 pt-5">
+          {/* Form Actions */}
+          <div className="flex flex-wrap justify-end gap-3 border-t border-[#E5E7EB] bg-[#F9FAFB] px-6 py-4">
             <Link
               href={`/admin/exams/${examId}/questions`}
-              className="rounded-lg border border-gray-200 px-5 py-3 text-sm font-medium text-gray-600 hover:bg-gray-50"
+              className="inline-flex h-11 items-center justify-center rounded-md border border-[#D1D5DB] bg-white px-5 text-sm font-semibold text-[#6B7280] transition hover:bg-gray-50"
             >
               Cancel
             </Link>
@@ -359,7 +406,7 @@ export default function EditQuestionPage() {
             <button
               type="submit"
               disabled={saving}
-              className="rounded-lg bg-[#2049C7] px-6 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-11 items-center justify-center rounded-md border-2 border-[#172033] bg-[#75D8AA] px-6 text-sm font-semibold text-[#172033] shadow-[2px_2px_0_#172033] transition hover:bg-[#62C995] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {saving ? "Saving..." : "Save Changes"}
             </button>

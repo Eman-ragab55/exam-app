@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -18,7 +17,31 @@ interface Diploma {
 
 interface DiplomaResponse {
   diploma?: Diploma;
+  payload?: {
+    diploma?: Diploma;
+    data?: Diploma;
+  } | Diploma;
   message?: string;
+}
+
+function getDiplomaFromResponse(data: DiplomaResponse): Diploma | null {
+  const candidate =
+    data?.diploma ??
+    (data?.payload as { diploma?: Diploma; data?: Diploma } | undefined)
+      ?.diploma ??
+    (data?.payload as { data?: Diploma } | undefined)?.data ??
+    data?.payload;
+
+  if (
+    candidate &&
+    typeof candidate === "object" &&
+    "id" in candidate &&
+    "title" in candidate
+  ) {
+    return candidate as Diploma;
+  }
+
+  return null;
 }
 
 function DiplomaDetailsContent() {
@@ -36,6 +59,9 @@ function DiplomaDetailsContent() {
 
     async function fetchDiploma() {
       try {
+        setIsLoading(true);
+        setError("");
+
         const response = await fetch(`/api/diplomas/${id}`, {
           method: "GET",
           cache: "no-store",
@@ -44,15 +70,18 @@ function DiplomaDetailsContent() {
         const data: DiplomaResponse = await response.json();
 
         if (!response.ok) {
-          throw new Error(data.message || "Failed to load diploma.");
+          throw new Error(data?.message || "Failed to load diploma.");
         }
 
-        if (!data.diploma) {
-          throw new Error("Invalid diploma response.");
+        const diplomaData = getDiplomaFromResponse(data);
+
+        if (!diplomaData) {
+          console.error("Unexpected diploma response:", data);
+          throw new Error("Could not read diploma information.");
         }
 
         if (!cancelled) {
-          setDiploma(data.diploma);
+          setDiploma(diplomaData);
         }
       } catch (err) {
         if (!cancelled) {
@@ -93,9 +122,7 @@ function DiplomaDetailsContent() {
         method: "DELETE",
       });
 
-      const data: { message?: string } | null = await response
-        .json()
-        .catch(() => null);
+      const data = await response.json().catch(() => null);
 
       if (!response.ok) {
         throw new Error(
@@ -118,7 +145,7 @@ function DiplomaDetailsContent() {
   if (isLoading) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
-        <p className="font-semibold text-[#2049C7]">
+        <p className="font-semibold text-[#155DFC]">
           Loading diploma...
         </p>
       </div>
@@ -127,12 +154,12 @@ function DiplomaDetailsContent() {
 
   if (error && !diploma) {
     return (
-      <div className="border-2 border-red-500 bg-red-50 p-6 text-center">
-        <p className="font-semibold text-red-600">{error}</p>
+      <div className="rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-6 text-center">
+        <p className="font-semibold text-[#DC2626]">{error}</p>
 
         <Link
           href="/admin/diplomas"
-          className="mt-5 inline-block border-2 border-[#172033] bg-[#2049C7] px-5 py-2 font-bold text-white"
+          className="mt-5 inline-block rounded-lg bg-[#155DFC] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#124BD1]"
         >
           Back to Diplomas
         </Link>
@@ -143,33 +170,31 @@ function DiplomaDetailsContent() {
   if (!diploma) return null;
 
   return (
-    <div className="min-h-screen text-[#172033]">
-      <p className="mb-5 font-mono text-xs text-[#172033]">
+    <div className="mx-auto min-h-screen w-full max-w-6xl text-[#1F2937]">
+      <p className="mb-6 text-sm font-medium text-[#6B7280]">
         <Link
           href="/admin/diplomas"
-          className="hover:text-[#2049C7]"
+          className="transition-colors hover:text-[#155DFC]"
         >
           Diplomas
         </Link>
 
-        {" / "}
+        <span className="mx-2 text-[#9CA3AF]">/</span>
 
-        <span className="text-[#2049C7]">
-          {diploma.title}
-        </span>
+        <span className="text-[#155DFC]">{diploma.title}</span>
       </p>
 
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-xl font-extrabold">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-2xl font-bold tracking-tight text-[#1F2937]">
           {diploma.title}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-3">
           <span
-            className={`border border-gray-300 px-4 py-2 text-xs font-semibold ${
+            className={`rounded-lg border px-4 py-2 text-xs font-semibold ${
               diploma.immutable
-                ? "bg-gray-200 text-gray-700"
-                : "bg-white text-gray-500"
+                ? "border-[#E5E7EB] bg-[#F3F4F6] text-[#4B5563]"
+                : "border-[#BFDBFE] bg-[#EAF2FF] text-[#155DFC]"
             }`}
           >
             {diploma.immutable ? "Immutable" : "Not Immutable"}
@@ -177,7 +202,7 @@ function DiplomaDetailsContent() {
 
           <Link
             href={`/admin/diplomas/${id}/edit`}
-            className="border-2 border-[#172033] bg-[#2049C7] px-5 py-2 text-xs font-bold text-white shadow-[2px_2px_0_#172033] hover:bg-[#173BAA]"
+            className="rounded-lg bg-[#155DFC] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#124BD1]"
           >
             Edit
           </Link>
@@ -186,16 +211,16 @@ function DiplomaDetailsContent() {
             type="button"
             onClick={handleDelete}
             disabled={isDeleting}
-            className="border-2 border-[#172033] bg-[#C43D43] px-5 py-2 text-xs font-bold text-white shadow-[2px_2px_0_#172033] hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-lg bg-[#E05260] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#C43D43] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isDeleting ? "Deleting..." : "Delete"}
           </button>
         </div>
       </div>
 
-      <section className="border-2 border-[#172033] bg-white p-5 shadow-[4px_4px_0_#172033]">
-        <div className="border-b border-dashed border-gray-300 pb-5">
-          <p className="mb-2 font-mono text-xs text-gray-500">
+      <section className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-sm">
+        <div className="border-b border-[#E5E7EB] p-6 md:p-8">
+          <p className="mb-4 text-sm font-semibold text-[#6B7280]">
             Image
           </p>
 
@@ -206,38 +231,38 @@ function DiplomaDetailsContent() {
               width={224}
               height={192}
               unoptimized
-              className="h-48 w-56 border-2 border-[#172033] object-cover"
+              className="h-48 w-56 rounded-lg border border-[#E5E7EB] bg-[#F7F8FC] object-cover"
             />
           ) : (
-            <div className="flex h-48 w-56 items-center justify-center border-2 border-[#172033] bg-[#EFF4FF] text-sm text-gray-500">
+            <div className="flex h-48 w-56 items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#F7F8FC] text-sm text-[#9CA3AF]">
               No image available
             </div>
           )}
         </div>
 
-        <div className="border-b border-dashed border-gray-300 py-4">
-          <p className="mb-2 font-mono text-xs text-gray-500">
+        <div className="border-b border-[#E5E7EB] p-6 md:px-8">
+          <p className="mb-2 text-sm font-semibold text-[#6B7280]">
             Title
           </p>
 
-          <p className="text-sm font-bold">
+          <p className="text-sm font-semibold text-[#1F2937]">
             {diploma.title}
           </p>
         </div>
 
-        <div className="py-4">
-          <p className="mb-2 font-mono text-xs text-gray-500">
+        <div className="p-6 md:px-8">
+          <p className="mb-2 text-sm font-semibold text-[#6B7280]">
             Description
           </p>
 
-          <p className="text-sm leading-6 text-[#172033]">
-            {diploma.description}
+          <p className="text-sm leading-7 text-[#374151]">
+            {diploma.description || "—"}
           </p>
         </div>
       </section>
 
       {error && (
-        <div className="mt-5 border-2 border-red-500 bg-red-50 p-4 text-sm font-semibold text-red-600">
+        <div className="mt-5 rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm font-semibold text-[#DC2626]">
           {error}
         </div>
       )}
@@ -250,7 +275,7 @@ export default function AdminDiplomaDetailsPage() {
     <Suspense
       fallback={
         <div className="flex min-h-[400px] items-center justify-center">
-          <p className="font-semibold text-[#2049C7]">
+          <p className="font-semibold text-[#155DFC]">
             Loading diploma...
           </p>
         </div>

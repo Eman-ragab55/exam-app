@@ -118,7 +118,7 @@ function ResultContent() {
   if (isLoading) {
     return (
       <div className="flex min-h-[350px] items-center justify-center">
-        <p className="font-semibold text-[#2049C7]">
+        <p className="font-semibold text-[#155DFC]">
           Loading results...
         </p>
       </div>
@@ -127,14 +127,14 @@ function ResultContent() {
 
   if (error || !submission) {
     return (
-      <div className="border-2 border-red-500 bg-red-50 p-8 text-center">
+      <div className="border border-red-200 bg-red-50 p-8 text-center">
         <p className="font-semibold text-red-600">
           {error || "Result not found."}
         </p>
 
         <Link
           href="/results"
-          className="mt-5 inline-flex border-2 border-[#172033] bg-[#2049C7] px-5 py-2 font-bold text-white shadow-[3px_3px_0_#172033]"
+          className="mt-5 inline-flex rounded-lg bg-[#155DFC] px-5 py-2 font-bold text-white transition-colors hover:bg-[#124BD1]"
         >
           Back to Results
         </Link>
@@ -154,8 +154,8 @@ function ResultContent() {
   return (
     <div className="min-h-screen">
       {/* Breadcrumb */}
-      <p className="mb-5 font-mono text-xs text-[#172033]">
-        <Link href="/results" className="hover:text-[#2049C7]">
+      <p className="mb-5 font-mono text-xs text-[#6B7280]">
+        <Link href="/results" className="transition-colors hover:text-[#155DFC]">
           My Results
         </Link>
         {" / "}
@@ -164,37 +164,37 @@ function ResultContent() {
 
       {/* Header */}
       <div className="mb-6 flex items-center gap-3">
-        <div className="flex h-11 w-12 shrink-0 items-center justify-center border-2 border-[#172033] bg-[#FFD84A] text-xl font-extrabold text-[#172033] shadow-[3px_3px_0_#172033]">
+        <div className="flex h-11 w-12 shrink-0 items-center justify-center rounded-lg border border-[#E5E7EB] bg-[#EAF2FF] text-xl font-extrabold text-[#155DFC]">
           ✓
         </div>
 
-        <div className="flex min-h-11 flex-1 items-center border-2 border-[#172033] bg-[#2049C7] px-4 py-2 shadow-[4px_4px_0_#172033]">
-          <h1 className="text-lg font-extrabold text-white sm:text-xl">
+        <div className="flex min-h-11 flex-1 items-center rounded-lg border border-[#E5E7EB] bg-white px-4 py-2">
+          <h1 className="text-lg font-extrabold text-[#155DFC] sm:text-xl">
             Results: {submission.examTitle || "Exam"}
           </h1>
         </div>
       </div>
 
       {/* Results Summary */}
-      <div className="mb-6 border-2 border-[#172033] bg-white p-4 shadow-[4px_4px_0_#172033]">
-        <h2 className="mb-4 text-base font-extrabold text-[#2049C7]">
+      <div className="mb-6 rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm">
+        <h2 className="mb-4 text-base font-extrabold text-[#1F2937]">
           Results:
         </h2>
 
         <div className="flex flex-col items-center gap-6 sm:flex-row sm:items-center">
           {/* Donut Chart */}
-          <div className="flex min-h-[190px] w-full items-center justify-center border-2 border-[#172033] bg-[#F8F9FC] p-4 sm:w-[190px]">
+          <div className="flex min-h-[190px] w-full items-center justify-center rounded-lg bg-[#F7F8FC] p-4 sm:w-[190px]">
             <div
-              className="relative flex h-32 w-32 items-center justify-center rounded-full border border-[#172033]"
+              className="relative flex h-32 w-32 items-center justify-center rounded-full"
               style={{
-                background: `conic-gradient(#269B78 0% ${correctPercentage}%, #D94354 ${correctPercentage}% 100%)`,
+                background: `conic-gradient(#16A36A 0% ${correctPercentage}%, #E05260 ${correctPercentage}% 100%)`,
               }}
             >
-              <div className="flex h-[78px] w-[78px] flex-col items-center justify-center rounded-full border border-[#172033] bg-white">
-                <span className="text-xl font-extrabold text-[#172033]">
+              <div className="flex h-[78px] w-[78px] flex-col items-center justify-center rounded-full bg-white">
+                <span className="text-xl font-extrabold text-[#1F2937]">
                   {Math.round(correctPercentage)}%
                 </span>
-                <span className="text-[9px] font-semibold text-gray-500">
+                <span className="text-[9px] font-semibold text-[#6B7280]">
                   Score
                 </span>
               </div>
@@ -203,32 +203,32 @@ function ResultContent() {
 
           {/* Statistics */}
           <div className="flex flex-1 flex-col gap-3">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#172033]">
-              <span className="h-3 w-3 bg-[#269B78]" />
+            <div className="flex items-center gap-2 text-xs font-bold text-[#1F2937]">
+              <span className="h-3 w-3 rounded-sm bg-[#16A36A]" />
               Correct: {correctAnswers}
             </div>
 
-            <div className="flex items-center gap-2 text-xs font-bold text-[#172033]">
-              <span className="h-3 w-3 bg-[#D94354]" />
+            <div className="flex items-center gap-2 text-xs font-bold text-[#1F2937]">
+              <span className="h-3 w-3 rounded-sm bg-[#E05260]" />
               Incorrect: {wrongAnswers}
             </div>
 
-            <div className="mt-2 border-t border-dashed border-gray-300 pt-3">
-              <p className="text-xs font-semibold text-gray-500">
+            <div className="mt-2 border-t border-dashed border-[#E5E7EB] pt-3">
+              <p className="text-xs font-semibold text-[#6B7280]">
                 Total Questions
               </p>
 
-              <p className="mt-1 text-lg font-extrabold text-[#172033]">
+              <p className="mt-1 text-lg font-extrabold text-[#1F2937]">
                 {totalQuestions}
               </p>
             </div>
 
             <div>
-              <p className="text-xs font-semibold text-gray-500">
+              <p className="text-xs font-semibold text-[#6B7280]">
                 Score
               </p>
 
-              <p className="mt-1 text-lg font-extrabold text-[#2049C7]">
+              <p className="mt-1 text-lg font-extrabold text-[#155DFC]">
                 {submission.score}
               </p>
             </div>
@@ -238,7 +238,7 @@ function ResultContent() {
 
       {/* Questions Review */}
       <div className="mb-5">
-        <h2 className="mb-4 border-2 border-[#172033] bg-[#2049C7] px-4 py-3 text-sm font-extrabold text-white shadow-[3px_3px_0_#172033]">
+        <h2 className="mb-4 rounded-lg border border-[#E5E7EB] bg-[#EAF2FF] px-4 py-3 text-sm font-extrabold text-[#155DFC]">
           Questions Review
         </h2>
 
@@ -255,18 +255,18 @@ function ResultContent() {
             return (
               <div
                 key={item.questionId}
-                className="border-2 border-[#172033] bg-white p-4 shadow-[3px_3px_0_#172033]"
+                className="rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm"
               >
-                <h3 className="mb-3 text-sm font-extrabold text-[#2049C7]">
+                <h3 className="mb-3 text-sm font-extrabold text-[#1F2937]">
                   {index + 1}. {item.questionText}
                 </h3>
 
                 {/* Selected Answer */}
                 <div
-                  className={`mb-2 flex items-start gap-2 border-2 p-3 text-xs font-semibold ${
+                  className={`mb-2 flex items-start gap-2 rounded-lg border p-3 text-xs font-semibold ${
                     item.isCorrect
-                      ? "border-[#269B78] bg-[#E4F5EF] text-[#172033]"
-                      : "border-[#D94354] bg-[#FCEBED] text-[#172033]"
+                      ? "border-[#A7E3C5] bg-[#ECFDF3] text-[#1F2937]"
+                      : "border-[#F3B8BE] bg-[#FEF2F2] text-[#1F2937]"
                   }`}
                 >
                   <span className="font-extrabold">
@@ -274,7 +274,7 @@ function ResultContent() {
                   </span>
 
                   <div className="min-w-0">
-                    <p className="mb-1 text-[10px] font-bold text-gray-500">
+                    <p className="mb-1 text-[10px] font-bold text-[#6B7280]">
                       Your Answer
                     </p>
 
@@ -286,13 +286,13 @@ function ResultContent() {
 
                 {/* Correct Answer */}
                 {!item.isCorrect && (
-                  <div className="flex items-start gap-2 border-2 border-[#269B78] bg-[#E4F5EF] p-3 text-xs font-semibold text-[#172033]">
-                    <span className="font-extrabold text-[#269B78]">
+                  <div className="flex items-start gap-2 rounded-lg border border-[#A7E3C5] bg-[#ECFDF3] p-3 text-xs font-semibold text-[#1F2937]">
+                    <span className="font-extrabold text-[#16A36A]">
                       ✓
                     </span>
 
                     <div className="min-w-0">
-                      <p className="mb-1 text-[10px] font-bold text-gray-500">
+                      <p className="mb-1 text-[10px] font-bold text-[#6B7280]">
                         Correct Answer
                       </p>
 
@@ -312,14 +312,14 @@ function ResultContent() {
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <Link
           href={`/exams/${submission.examId}`}
-          className="flex flex-1 items-center justify-center gap-2 border-2 border-[#172033] bg-[#F3F3F3] px-5 py-3 text-xs font-extrabold text-[#172033] shadow-[3px_3px_0_#172033] hover:bg-[#FFD84A]"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#E5E7EB] bg-white px-5 py-3 text-xs font-extrabold text-[#1F2937] transition-colors hover:bg-[#F7F8FC]"
         >
           ↻ Restart
         </Link>
 
         <Link
           href="/diplomas"
-          className="flex flex-1 items-center justify-center gap-2 border-2 border-[#172033] bg-[#2049C7] px-5 py-3 text-xs font-extrabold text-white shadow-[3px_3px_0_#172033] hover:bg-[#173BAA]"
+          className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#155DFC] px-5 py-3 text-xs font-extrabold text-white transition-colors hover:bg-[#124BD1]"
         >
           Explore →
         </Link>
@@ -333,7 +333,7 @@ export default function SubmissionResultPage() {
     <Suspense
       fallback={
         <div className="flex min-h-[350px] items-center justify-center">
-          <p className="font-semibold text-[#2049C7]">
+          <p className="font-semibold text-[#155DFC]">
             Loading result...
           </p>
         </div>

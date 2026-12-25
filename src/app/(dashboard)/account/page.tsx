@@ -262,21 +262,21 @@ export default function AccountPage() {
   }
 
   const inputClass =
-    "h-[44px] w-full border-2 border-[#172033] bg-white px-3 text-sm text-[#172033] outline-none focus:border-[#2049C7]";
+    "h-[44px] w-full rounded-lg border border-[#E5E7EB] bg-white px-3 text-sm text-[#1F2937] outline-none transition-colors focus:border-[#155DFC] focus:ring-1 focus:ring-[#155DFC]";
 
   const labelClass =
-    "mb-2 block text-sm font-semibold text-[#172033]";
+    "mb-2 block text-sm font-semibold text-[#1F2937]";
 
   if (loading) {
     return (
-      <div className="flex min-h-[70vh] items-center justify-center text-[#172033]">
+      <div className="flex min-h-[70vh] items-center justify-center text-[#155DFC]">
         Loading account settings...
       </div>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[#F5F6FC] px-5 py-8 md:px-8">
+    <main className="min-h-screen bg-[#F7F8FC] px-5 py-8 md:px-8">
       <div className="mx-auto max-w-[1200px]">
         <p className="mb-4 text-xs text-[#6B7280]">Account</p>
 
@@ -284,24 +284,24 @@ export default function AccountPage() {
           <button
             type="button"
             onClick={() => window.history.back()}
-            className="flex h-12 w-12 items-center justify-center border-2 border-[#172033] bg-white text-2xl text-[#172033] shadow-[4px_4px_0_#172033] hover:bg-[#EFF6FF]"
+            className="flex h-12 w-12 items-center justify-center rounded-lg border border-[#E5E7EB] bg-white text-2xl text-[#1F2937] transition-colors hover:bg-[#EAF2FF] hover:text-[#155DFC]"
             aria-label="Go back"
           >
             ‹
           </button>
 
-          <div className="flex h-14 flex-1 items-center gap-3 border-2 border-[#172033] bg-[#2049C7] px-5 text-xl font-bold text-white shadow-[4px_4px_0_#172033]">
+          <div className="flex h-14 flex-1 items-center gap-3 rounded-lg border border-[#E5E7EB] bg-white px-5 text-xl font-bold text-[#155DFC]">
             <span aria-hidden="true">◎</span>
             Account Settings
           </div>
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[200px_minmax(0,1fr)]">
-          <aside className="flex flex-col justify-between border-2 border-[#172033] bg-white p-4 shadow-[5px_5px_0_#172033]">
+          <aside className="flex flex-col justify-between rounded-xl border border-[#E5E7EB] bg-white p-4 shadow-sm">
             <div className="space-y-3">
               <button
                 type="button"
-                className="flex h-12 w-full items-center gap-3 border-2 border-[#172033] bg-[#FFD84A] px-3 text-left text-sm font-semibold text-[#172033]"
+                className="flex h-12 w-full items-center gap-3 rounded-lg border border-[#155DFC] bg-[#EAF2FF] px-3 text-left text-sm font-semibold text-[#155DFC]"
               >
                 <span aria-hidden="true">◎</span>
                 Profile
@@ -312,7 +312,7 @@ export default function AccountPage() {
                 onClick={() => {
                   window.location.href = "/account/change-password";
                 }}
-                className="flex h-12 w-full items-center gap-3 border-2 border-transparent px-3 text-left text-sm font-semibold text-[#172033] hover:border-[#172033] hover:bg-[#EFF6FF]"
+                className="flex h-12 w-full items-center gap-3 rounded-lg border border-transparent px-3 text-left text-sm font-semibold text-[#1F2937] transition-colors hover:border-[#E5E7EB] hover:bg-[#F7F8FC]"
               >
                 <span aria-hidden="true">♙</span>
                 Change Password
@@ -320,7 +320,7 @@ export default function AccountPage() {
             </div>
           </aside>
 
-          <section className="border-2 border-[#172033] bg-white p-5 shadow-[5px_5px_0_#172033] md:p-6">
+          <section className="rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-sm md:p-6">
             <form onSubmit={handleSave}>
               <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
                 <div>
@@ -360,7 +360,7 @@ export default function AccountPage() {
                   id="username"
                   value={profile.username}
                   readOnly
-                  className={`${inputClass} cursor-not-allowed border-dashed bg-[#EFF0F5] text-[#6B7280]`}
+                  className={`${inputClass} cursor-not-allowed border-dashed bg-[#F7F8FC] text-[#6B7280]`}
                 />
               </div>
 
@@ -373,7 +373,7 @@ export default function AccountPage() {
                   <button
                     type="button"
                     onClick={openEmailModal}
-                    className="text-sm font-semibold text-[#2049C7] hover:underline"
+                    className="text-sm font-semibold text-[#155DFC] transition-colors hover:text-[#124BD1] hover:underline"
                   >
                     ✎ Change
                   </button>
@@ -392,8 +392,8 @@ export default function AccountPage() {
                   Phone
                 </label>
 
-                <div className="flex h-[44px] w-full border-2 border-[#172033]">
-                  <div className="flex shrink-0 items-center border-r-2 border-[#172033] bg-[#F5F6FC] px-3 text-sm text-[#172033]">
+                <div className="flex h-[44px] w-full overflow-hidden rounded-lg border border-[#E5E7EB]">
+                  <div className="flex shrink-0 items-center border-r border-[#E5E7EB] bg-[#F7F8FC] px-3 text-sm text-[#1F2937]">
                     🇪🇬 EG(+20)
                   </div>
 
@@ -402,19 +402,19 @@ export default function AccountPage() {
                     name="phone"
                     value={profile.phone}
                     onChange={handleChange}
-                    className="min-w-0 flex-1 px-3 text-sm text-[#172033] outline-none focus:bg-[#EFF6FF]"
+                    className="min-w-0 flex-1 px-3 text-sm text-[#1F2937] outline-none focus:bg-[#F7F8FC]"
                   />
                 </div>
               </div>
 
               {error && (
-                <p className="mt-5 border border-[#C43D43] bg-[#FCEBEC] px-4 py-3 text-sm text-[#C43D43]">
+                <p className="mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-600">
                   {error}
                 </p>
               )}
 
               {message && (
-                <p className="mt-5 border border-[#75D8AA] bg-[#EAF8F0] px-4 py-3 text-sm text-[#176B45]">
+                <p className="mt-5 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
                   {message}
                 </p>
               )}
@@ -426,7 +426,7 @@ export default function AccountPage() {
                     setDeleteError("");
                     setShowDeleteModal(true);
                   }}
-                  className="h-12 flex-1 border-2 border-[#C43D43] bg-[#FCEBEC] px-4 font-semibold text-[#C43D43] hover:bg-[#F8DCDD]"
+                  className="h-12 flex-1 rounded-lg border border-red-200 bg-red-50 px-4 font-semibold text-red-600 transition-colors hover:bg-red-100"
                 >
                   Delete My Account
                 </button>
@@ -434,7 +434,7 @@ export default function AccountPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="h-12 flex-1 border-2 border-[#172033] bg-[#2049C7] px-4 font-semibold text-white shadow-[4px_4px_0_#172033] hover:bg-[#193DAA] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="h-12 flex-1 rounded-lg bg-[#155DFC] px-4 font-semibold text-white transition-colors hover:bg-[#124BD1] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {saving ? "Saving..." : "Save Changes"}
                 </button>
@@ -443,181 +443,6 @@ export default function AccountPage() {
           </section>
         </div>
       </div>
-
-      {/* Change Email Modal */}
-      {showEmailModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#172033]/60 px-4 py-6">
-          <div className="w-full max-w-[480px] border-2 border-[#172033] bg-white p-6 shadow-[6px_6px_0_#172033]">
-            <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-xl font-bold text-[#172033]">
-                {emailStep === "email" ? "Change Email" : "Verify Your Email"}
-              </h2>
-
-              <button
-                type="button"
-                onClick={() => setShowEmailModal(false)}
-                className="text-2xl text-[#172033] hover:text-[#C43D43]"
-                aria-label="Close"
-              >
-                ×
-              </button>
-            </div>
-
-            {emailStep === "email" ? (
-              <form onSubmit={handleEmailRequest}>
-                <p className="mb-5 text-sm text-[#6B7280]">
-                  Enter your new email address. We will send you a verification code.
-                </p>
-
-                <label className={labelClass} htmlFor="newEmail">
-                  New Email
-                </label>
-
-                <input
-                  id="newEmail"
-                  type="email"
-                  value={newEmail}
-                  onChange={(event) => setNewEmail(event.target.value)}
-                  placeholder="Enter your new email"
-                  className={inputClass}
-                  required
-                />
-
-                {emailError && (
-                  <p className="mt-4 text-sm text-[#C43D43]">
-                    {emailError}
-                  </p>
-                )}
-
-                <div className="mt-6 flex gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setShowEmailModal(false)}
-                    className="h-11 flex-1 border-2 border-[#172033] bg-white font-semibold text-[#172033] hover:bg-[#EFF6FF]"
-                  >
-                    Cancel
-                  </button>
-
-                  <button
-                    type="submit"
-                    disabled={emailLoading}
-                    className="h-11 flex-1 border-2 border-[#172033] bg-[#2049C7] font-semibold text-white shadow-[3px_3px_0_#172033] hover:bg-[#193DAA] disabled:opacity-60"
-                  >
-                    {emailLoading ? "Sending..." : "Send Code"}
-                  </button>
-                </div>
-              </form>
-            ) : (
-              <form onSubmit={handleEmailConfirm}>
-                <p className="mb-5 text-sm text-[#6B7280]">
-                  Enter the verification code sent to:
-                  <span className="mt-1 block font-semibold text-[#172033]">
-                    {newEmail}
-                  </span>
-                </p>
-
-                <label className={labelClass} htmlFor="verificationCode">
-                  Verification Code
-                </label>
-
-                <input
-                  id="verificationCode"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  maxLength={6}
-                  value={verificationCode}
-                  onChange={(event) =>
-                    setVerificationCode(
-                      event.target.value.replace(/\D/g, "").slice(0, 6)
-                    )
-                  }
-                  placeholder="Enter verification code"
-                  className={`${inputClass} text-center text-lg tracking-[0.4em]`}
-                  required
-                />
-
-                {emailMessage && (
-                  <p className="mt-3 text-sm text-[#176B45]">
-                    {emailMessage}
-                  </p>
-                )}
-
-                {emailError && (
-                  <p className="mt-3 text-sm text-[#C43D43]">
-                    {emailError}
-                  </p>
-                )}
-
-                <div className="mt-6 flex gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEmailStep("email");
-                      setVerificationCode("");
-                      setEmailError("");
-                      setEmailMessage("");
-                    }}
-                    className="h-11 flex-1 border-2 border-[#172033] bg-white font-semibold text-[#172033] hover:bg-[#EFF6FF]"
-                  >
-                    Back
-                  </button>
-
-                  <button
-                    type="submit"
-                    disabled={emailLoading || verificationCode.length === 0}
-                    className="h-11 flex-1 border-2 border-[#172033] bg-[#2049C7] font-semibold text-white shadow-[3px_3px_0_#172033] hover:bg-[#193DAA] disabled:cursor-not-allowed disabled:opacity-60"
-                  >
-                    {emailLoading ? "Verifying..." : "Verify"}
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Delete Account Confirmation Modal */}
-      {showDeleteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#172033]/60 px-4 py-6">
-          <div className="w-full max-w-[460px] border-2 border-[#172033] bg-white p-6 shadow-[6px_6px_0_#172033]">
-            <h2 className="mb-4 text-xl font-bold text-[#172033]">
-              Delete Account
-            </h2>
-
-            <p className="text-sm leading-6 text-[#6B7280]">
-              Are you sure you want to delete your account? This action is
-              permanent and cannot be undone.
-            </p>
-
-            {deleteError && (
-              <p className="mt-4 border border-[#C43D43] bg-[#FCEBEC] px-4 py-3 text-sm text-[#C43D43]">
-                {deleteError}
-              </p>
-            )}
-
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <button
-                type="button"
-                disabled={deleting}
-                onClick={() => setShowDeleteModal(false)}
-                className="h-11 flex-1 border-2 border-[#172033] bg-white font-semibold text-[#172033] hover:bg-[#EFF6FF] disabled:opacity-60"
-              >
-                Cancel
-              </button>
-
-              <button
-                type="button"
-                disabled={deleting}
-                onClick={handleDeleteAccount}
-                className="h-11 flex-1 border-2 border-[#C43D43] bg-[#C43D43] font-semibold text-white hover:bg-[#A83238] disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {deleting ? "Deleting..." : "Yes, delete"}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </main>
   );
 }

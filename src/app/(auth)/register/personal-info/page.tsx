@@ -78,7 +78,6 @@ function PersonalInfoContent() {
     event.preventDefault();
 
     if (!email) {
-      setErrors({});
       alert("Email is missing. Please go back and verify your email.");
       return;
     }
@@ -99,88 +98,33 @@ function PersonalInfoContent() {
   };
 
   const inputClass = (field: keyof FormData) =>
-    `h-[39px] w-full border bg-white px-3 text-[11px] text-[#172033] outline-none transition placeholder:text-[#9CA3AF] ${
+    `h-11 w-full rounded-md border bg-white px-3 text-sm text-[#1F2937] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#2049C7] ${
       errors[field]
         ? "border-[#C43D43] bg-[#FFF5F5]"
-        : "border-[#172033] focus:border-[#2049C7]"
+        : "border-[#D1D5DB]"
     }`;
 
   return (
-    <div className="relative w-full">
-      {/* Top Right Icon */}
-      <div className="absolute -right-[43px] -top-[37px] z-10 flex size-[54px] rotate-[7deg] items-center justify-center border-2 border-[#172033] bg-[#FF8068] shadow-[4px_4px_0px_#172033]">
-        <svg
-          width="25"
-          height="25"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="#172033"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <rect x="3" y="4" width="18" height="16" rx="1" />
-          <circle cx="9" cy="10" r="2.5" />
-          <path d="M5.5 17c.7-2 2-3 3.5-3s2.8 1 3.5 3" />
-          <path d="M15 9h3M15 13h3" />
-        </svg>
-      </div>
-
-      {/* Progress Steps */}
-      <div className="mb-5 flex items-center justify-between px-1">
-        {[0, 1, 2, 3].map((step, index) => (
-          <div key={step} className="flex flex-1 items-center">
-            <div
-              className={`size-[13px] shrink-0 rotate-45 border-2 ${
-                index < 2
-                  ? "border-[#172033] bg-[#2049C7]"
-                  : index === 2
-                    ? "border-[#172033] bg-[#FFD84A]"
-                    : "border-[#AEB3C0] bg-white"
-              }`}
-            />
-
-            {index < 3 && (
-              <div
-                className={`mx-2 h-px flex-1 ${
-                  index < 2
-                    ? "border-t border-[#172033]"
-                    : "border-t border-dashed border-[#AEB3C0]"
-                }`}
-              />
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Main Heading */}
-      <div>
-        <h1 className="text-[30px] font-bold leading-tight tracking-tight text-[#172033]">
+    <div className="w-full">
+      <div className="mb-7">
+        <h1 className="text-2xl font-bold tracking-tight text-[#1F2937]">
           Create Account
         </h1>
 
-        <div className="mt-2 h-[4px] w-[105px] -rotate-[3deg] rounded-full bg-[#FF8068]" />
-      </div>
-
-      {/* Section Heading */}
-      <div className="mb-5 mt-5">
-        <h2 className="text-base font-bold text-[#2049C7]">
+        <p className="mt-2 text-sm text-[#6B7280]">
           Tell us more about you
-        </h2>
+        </p>
       </div>
 
-      {/* Form */}
-      <form onSubmit={handleSubmit} noValidate className="space-y-4">
-        {/* First Name & Last Name */}
+      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+        {/* First Name and Last Name */}
         <div className="grid grid-cols-2 gap-3">
-          {/* First Name */}
           <div className="min-w-0 space-y-2">
             <label
               htmlFor="firstName"
-              className="block text-[10px] font-semibold text-[#172033]"
+              className="block text-sm font-medium text-[#374151]"
             >
-              First name<span className="text-[#FF8068]">*</span>
+              First name <span className="text-[#C43D43]">*</span>
             </label>
 
             <input
@@ -197,19 +141,18 @@ function PersonalInfoContent() {
             />
 
             {errors.firstName && (
-              <p className="text-[9px] text-[#C43D43]" role="alert">
+              <p className="text-xs text-[#C43D43]" role="alert">
                 {errors.firstName}
               </p>
             )}
           </div>
 
-          {/* Last Name */}
           <div className="min-w-0 space-y-2">
             <label
               htmlFor="lastName"
-              className="block text-[10px] font-semibold text-[#172033]"
+              className="block text-sm font-medium text-[#374151]"
             >
-              Last name<span className="text-[#FF8068]">*</span>
+              Last name <span className="text-[#C43D43]">*</span>
             </label>
 
             <input
@@ -226,7 +169,7 @@ function PersonalInfoContent() {
             />
 
             {errors.lastName && (
-              <p className="text-[9px] text-[#C43D43]" role="alert">
+              <p className="text-xs text-[#C43D43]" role="alert">
                 {errors.lastName}
               </p>
             )}
@@ -237,44 +180,26 @@ function PersonalInfoContent() {
         <div className="space-y-2">
           <label
             htmlFor="username"
-            className="block text-[10px] font-semibold text-[#172033]"
+            className="block text-sm font-medium text-[#374151]"
           >
-            Username<span className="text-[#FF8068]">*</span>
+            Username <span className="text-[#C43D43]">*</span>
           </label>
 
-          <div className="relative">
-            <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#172033"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="8" r="4" />
-              <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
-            </svg>
-
-            <input
-              id="username"
-              name="username"
-              type="text"
-              value={formData.username}
-              onChange={(event) =>
-                handleChange("username", event.target.value)
-              }
-              placeholder="user123"
-              aria-invalid={Boolean(errors.username)}
-              className={`${inputClass("username")} pl-9`}
-            />
-          </div>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            value={formData.username}
+            onChange={(event) =>
+              handleChange("username", event.target.value)
+            }
+            placeholder="user123"
+            aria-invalid={Boolean(errors.username)}
+            className={inputClass("username")}
+          />
 
           {errors.username && (
-            <p className="text-[9px] text-[#C43D43]" role="alert">
+            <p className="text-xs text-[#C43D43]" role="alert">
               {errors.username}
             </p>
           )}
@@ -284,31 +209,19 @@ function PersonalInfoContent() {
         <div className="space-y-2">
           <label
             htmlFor="phone"
-            className="block text-[10px] font-semibold text-[#172033]"
+            className="block text-sm font-medium text-[#374151]"
           >
-            Phone
+            Phone <span className="text-[#C43D43]">*</span>
           </label>
 
           <div className="flex w-full">
-            {/* Country Code */}
-            <div className="flex h-[39px] shrink-0 items-center gap-1 border border-r-0 border-[#172033] bg-[#F5F6FC] px-2 text-[10px] font-semibold text-[#172033]">
-              <span aria-hidden="true">🇪🇬</span>
-              <span>EG (+20)</span>
-
-              <svg
-                width="10"
-                height="10"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                aria-hidden="true"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
+            <div className="flex h-11 shrink-0 items-center rounded-l-md border border-r-0 border-[#D1D5DB] bg-[#F9FAFB] px-3 text-sm font-medium text-[#374151]">
+              <span className="mr-2" aria-hidden="true">
+                🇪🇬
+              </span>
+              EG (+20)
             </div>
 
-            {/* Phone Input */}
             <input
               id="phone"
               name="phone"
@@ -320,16 +233,16 @@ function PersonalInfoContent() {
               }
               placeholder="1012345678"
               aria-invalid={Boolean(errors.phone)}
-              className={`h-[39px] min-w-0 flex-1 border px-3 text-[11px] text-[#172033] outline-none transition placeholder:text-[#9CA3AF] ${
+              className={`h-11 min-w-0 flex-1 rounded-r-md border px-3 text-sm text-[#1F2937] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#2049C7] ${
                 errors.phone
                   ? "border-[#C43D43] bg-[#FFF5F5]"
-                  : "border-[#172033] focus:border-[#2049C7]"
+                  : "border-[#D1D5DB] bg-white"
               }`}
             />
           </div>
 
           {errors.phone && (
-            <p className="text-[9px] text-[#C43D43]" role="alert">
+            <p className="text-xs text-[#C43D43]" role="alert">
               {errors.phone}
             </p>
           )}
@@ -338,23 +251,9 @@ function PersonalInfoContent() {
         {/* Next Button */}
         <button
           type="submit"
-          className="flex h-[43px] w-full items-center justify-center gap-2 border border-[#172033] bg-[#2049C7] text-xs font-bold text-white shadow-[3px_4px_0px_#172033] transition hover:bg-[#193EAE] active:translate-y-[2px] active:shadow-none"
+          className="h-11 w-full rounded-md bg-[#2049C7] text-sm font-semibold text-white transition hover:bg-[#193EAE] active:scale-[0.99]"
         >
           Next
-
-          <svg
-            width="15"
-            height="15"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="m9 18 6-6-6-6" />
-          </svg>
         </button>
       </form>
     </div>

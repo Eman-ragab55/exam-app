@@ -46,70 +46,60 @@ export default function DashboardPage() {
 
   const displayName = fullName || user?.username || "Student";
 
+  const cards = [
+    {
+      title: "Diplomas",
+      description: "Explore available diplomas and start learning.",
+      button: "View Diplomas",
+      href: "/diplomas",
+    },
+    {
+      title: "Results",
+      description: "Check your previous exam results.",
+      button: "View Results",
+      href: "/results",
+    },
+    {
+      title: "Account Settings",
+      description: "Manage your account information.",
+      button: "Manage Account",
+      href: "/account",
+    },
+  ];
+
   return (
-    <main className="min-h-screen bg-gray-50 p-8">
+    <main className="min-h-screen bg-[#F7F8FC] p-6 md:p-8">
       <div className="mx-auto max-w-7xl">
-        <h1 className="text-3xl font-bold text-gray-900">
-          {loading
-            ? "Welcome!"
-            : `Welcome, ${displayName}!`}
+        <h1 className="text-2xl font-bold text-[#1F2937] md:text-3xl">
+          {loading ? "Welcome!" : `Welcome, ${displayName}!`}
         </h1>
 
-        <p className="mt-2 text-gray-500">
+        <p className="mt-2 text-sm text-[#6B7280] md:text-base">
           Welcome to your Exam App dashboard.
         </p>
 
         <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold text-gray-800">
-              Diplomas
-            </h2>
-
-            <p className="mt-2 text-sm text-gray-500">
-              Explore available diplomas and start learning.
-            </p>
-
-            <Link
-              href="/diplomas"
-              className="mt-5 inline-block rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700"
+          {cards.map((card) => (
+            <div
+              key={card.title}
+              className="rounded-xl border border-[#E5E7EB] bg-white p-6 shadow-sm transition-shadow duration-200 hover:shadow-md"
             >
-              View Diplomas
-            </Link>
-          </div>
+              <h2 className="text-lg font-semibold text-[#1F2937]">
+                {card.title}
+              </h2>
 
-          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold text-gray-800">
-              Results
-            </h2>
+              <p className="mt-2 text-sm leading-6 text-[#6B7280]">
+                {card.description}
+              </p>
 
-            <p className="mt-2 text-sm text-gray-500">
-              Check your previous exam results.
-            </p>
-
-            <Link
-              href="/results"
-              className="mt-5 inline-block rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700"
-            >
-              View Results
-            </Link>
-          </div>
-
-          <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-            <h2 className="text-lg font-semibold text-gray-800">
-              Account Settings
-            </h2>
-
-            <p className="mt-2 text-sm text-gray-500">
-              Manage your account information.
-            </p>
-
-            <Link
-              href="/account"
-              className="mt-5 inline-block rounded-lg bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700"
-            >
-              Manage Account
-            </Link>
-          </div>
+              <Link
+                href={card.href}
+                className="mt-5 inline-flex items-center justify-center rounded-lg bg-[#155DFC] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#124BD1] focus:outline-none focus:ring-2 focus:ring-[#155DFC] focus:ring-offset-2"
+              >
+                {card.button}
+              </Link>
+            </div>
+          ))}
         </div>
       </div>
     </main>

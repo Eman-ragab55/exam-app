@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -63,6 +62,14 @@ export default function AddExamPage() {
     fetchDiplomas();
   }, []);
 
+  useEffect(() => {
+    return () => {
+      if (preview) {
+        URL.revokeObjectURL(preview);
+      }
+    };
+  }, [preview]);
+
   const handleImageChange = (file?: File) => {
     if (!file) return;
 
@@ -101,7 +108,11 @@ export default function AddExamPage() {
       return;
     }
 
-    if (!duration || !Number.isFinite(Number(duration)) || Number(duration) <= 0) {
+    if (
+      !duration ||
+      !Number.isFinite(Number(duration)) ||
+      Number(duration) <= 0
+    ) {
       setError("Please enter a valid exam duration.");
       return;
     }
@@ -127,10 +138,12 @@ export default function AddExamPage() {
         body: formData,
       });
 
-      const uploadData = await uploadResponse.json();
+      const uploadData = await uploadResponse.json().catch(() => null);
 
       if (!uploadResponse.ok || !uploadData?.url) {
-        throw new Error(uploadData?.message || "Failed to upload image.");
+        throw new Error(
+          uploadData?.message || "Failed to upload image."
+        );
       }
 
       const response = await fetch("/api/exams", {
@@ -147,7 +160,7 @@ export default function AddExamPage() {
         }),
       });
 
-      const data = await response.json();
+      const data = await response.json().catch(() => null);
 
       if (!response.ok) {
         throw new Error(data?.message || "Failed to create exam.");
@@ -168,14 +181,21 @@ export default function AddExamPage() {
 
   return (
     <div className="mx-auto w-full max-w-6xl">
+      {/* Breadcrumb */}
       <p className="mb-6 text-sm font-medium text-[#172033]">
-        <Link href="/admin/exams" className="hover:text-[#2049C7]">
+        <Link
+          href="/admin/exams"
+          className="transition hover:text-[#2049C7]"
+        >
           Exams
         </Link>
+
         <span className="mx-2 text-gray-400">/</span>
+
         <span className="text-gray-500">Add New Exam</span>
       </p>
 
+      {/* Page Header */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <h1 className="text-2xl font-bold text-[#172033]">
           Add New Exam
@@ -184,7 +204,7 @@ export default function AddExamPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/admin/exams"
-            className="rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#172033] transition hover:bg-gray-50"
+            className="inline-flex h-11 items-center justify-center rounded-md border-2 border-[#172033] bg-white px-5 text-sm font-semibold text-[#172033] transition hover:bg-[#F7F8FC]"
           >
             Cancel
           </Link>
@@ -193,14 +213,15 @@ export default function AddExamPage() {
             type="button"
             onClick={handleSave}
             disabled={isSaving || isLoadingDiplomas}
-            className="rounded-lg bg-[#2049C7] px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-[#173BAA] disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex h-11 items-center justify-center rounded-md border-2 border-[#172033] bg-[#75D8AA] px-6 text-sm font-semibold text-[#172033] shadow-[2px_2px_0_#172033] transition hover:bg-[#62C995] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSaving ? "Saving..." : "Save"}
           </button>
         </div>
       </div>
 
-      <section className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm md:p-8">
+      {/* Form */}
+      <section className="rounded-xl border border-[#E5E7EB] bg-white p-6 shadow-sm md:p-8">
         <h2 className="mb-8 text-lg font-bold text-[#172033]">
           Exam Information
         </h2>
@@ -235,8 +256,8 @@ export default function AddExamPage() {
             onClick={() => fileInputRef.current?.click()}
             className={`flex min-h-52 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition ${
               isDragging
-                ? "border-[#2049C7] bg-[#EFF4FF]"
-                : "border-gray-300 bg-[#FAFBFF] hover:border-[#2049C7] hover:bg-[#F5F7FF]"
+                ? "border-[#2049C7] bg-[#DCE5FF]/40"
+                : "border-[#D1D5DB] bg-[#FAFBFF] hover:border-[#2049C7] hover:bg-[#F5F7FF]"
             }`}
           >
             {preview ? (
@@ -251,13 +272,13 @@ export default function AddExamPage() {
                   {image?.name}
                 </p>
 
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-[#6B7280]">
                   Click to change image
                 </p>
               </div>
             ) : (
               <>
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#EFF4FF] text-2xl text-[#2049C7]">
+                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#DCE5FF] text-2xl font-semibold text-[#2049C7]">
                   ↑
                 </div>
 
@@ -268,7 +289,7 @@ export default function AddExamPage() {
                   </span>
                 </p>
 
-                <p className="mt-2 text-xs text-gray-500">
+                <p className="mt-2 text-xs text-[#6B7280]">
                   JPEG, PNG, GIF or WEBP. Maximum size 5MB.
                 </p>
               </>
@@ -291,7 +312,7 @@ export default function AddExamPage() {
             value={title}
             onChange={(event) => setTitle(event.target.value)}
             placeholder="Enter exam title"
-            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-[#172033] outline-none transition placeholder:text-gray-400 focus:border-[#2049C7] focus:ring-2 focus:ring-[#2049C7]/10"
+            className="w-full rounded-lg border border-[#D1D5DB] bg-white px-4 py-3 text-sm text-[#172033] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#2049C7] focus:ring-2 focus:ring-[#2049C7]/10"
           />
         </div>
 
@@ -310,7 +331,7 @@ export default function AddExamPage() {
             onChange={(event) => setDescription(event.target.value)}
             placeholder="Enter exam description"
             rows={5}
-            className="w-full resize-y rounded-lg border border-gray-300 px-4 py-3 text-sm text-[#172033] outline-none transition placeholder:text-gray-400 focus:border-[#2049C7] focus:ring-2 focus:ring-[#2049C7]/10"
+            className="w-full resize-y rounded-lg border border-[#D1D5DB] bg-white px-4 py-3 text-sm text-[#172033] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#2049C7] focus:ring-2 focus:ring-[#2049C7]/10"
           />
         </div>
 
@@ -330,7 +351,7 @@ export default function AddExamPage() {
             value={duration}
             onChange={(event) => setDuration(event.target.value)}
             placeholder="Enter exam duration in minutes"
-            className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm text-[#172033] outline-none transition placeholder:text-gray-400 focus:border-[#2049C7] focus:ring-2 focus:ring-[#2049C7]/10"
+            className="w-full rounded-lg border border-[#D1D5DB] bg-white px-4 py-3 text-sm text-[#172033] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#2049C7] focus:ring-2 focus:ring-[#2049C7]/10"
           />
         </div>
 
@@ -348,10 +369,12 @@ export default function AddExamPage() {
             value={diplomaId}
             onChange={(event) => setDiplomaId(event.target.value)}
             disabled={isLoadingDiplomas}
-            className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm text-[#172033] outline-none transition focus:border-[#2049C7] focus:ring-2 focus:ring-[#2049C7]/10 disabled:cursor-not-allowed disabled:bg-gray-100"
+            className="w-full rounded-lg border border-[#D1D5DB] bg-white px-4 py-3 text-sm text-[#172033] outline-none transition focus:border-[#2049C7] focus:ring-2 focus:ring-[#2049C7]/10 disabled:cursor-not-allowed disabled:bg-gray-100"
           >
             <option value="">
-              {isLoadingDiplomas ? "Loading diplomas..." : "Select a diploma"}
+              {isLoadingDiplomas
+                ? "Loading diplomas..."
+                : "Select a diploma"}
             </option>
 
             {diplomas.map((diploma) => (
@@ -362,14 +385,15 @@ export default function AddExamPage() {
           </select>
 
           {!isLoadingDiplomas && diplomas.length === 0 && (
-            <p className="mt-2 text-xs text-red-500">
+            <p className="mt-2 text-xs text-[#C43D43]">
               No diplomas found. Please create a diploma first.
             </p>
           )}
         </div>
 
+        {/* Error */}
         {error && (
-          <div className="mt-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-600">
+          <div className="mt-6 rounded-lg border border-[#C43D43]/20 bg-[#C43D43]/5 px-4 py-3 text-sm font-medium text-[#C43D43]">
             {error}
           </div>
         )}

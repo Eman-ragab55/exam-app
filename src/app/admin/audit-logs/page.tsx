@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -148,17 +149,17 @@ export default function AdminAuditLogsPage() {
   function getActionColor(value: string) {
     switch (value) {
       case "CREATE":
-        return "bg-green-100 text-green-700";
+        return "bg-[#EAF8F0] text-[#176B45]";
       case "UPDATE":
-        return "bg-blue-100 text-blue-700";
+        return "bg-[#EAF2FF] text-[#155DFC]";
       case "DELETE":
-        return "bg-red-100 text-red-700";
+        return "bg-[#FCEBEC] text-[#C43D43]";
       case "SET_IMMUTABLE":
-        return "bg-yellow-100 text-yellow-700";
+        return "bg-[#FFF7E0] text-[#9A6700]";
       case "SEED_DATA":
-        return "bg-purple-100 text-purple-700";
+        return "bg-[#F3EFFF] text-[#7047B8]";
       default:
-        return "bg-gray-100 text-gray-700";
+        return "bg-[#F3F4F6] text-[#4B5563]";
     }
   }
 
@@ -166,65 +167,65 @@ export default function AdminAuditLogsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-[#172033]">
+          <h1 className="text-2xl font-bold text-[#1F2937]">
             Audit Logs
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-[#6B7280]">
             Track administrative activities and system changes.
           </p>
         </div>
 
         <button
           onClick={refreshLogs}
-          className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-[#172033] hover:bg-gray-50"
+          className="rounded-lg border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm font-medium text-[#1F2937] shadow-sm transition hover:border-[#155DFC] hover:text-[#155DFC]"
         >
           Refresh
         </button>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-gray-100 bg-white p-5">
-          <p className="text-sm text-gray-500">Total Activities</p>
-          <p className="mt-2 text-2xl font-bold text-[#172033]">
+        <div className="rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
+          <p className="text-sm text-[#6B7280]">Total Activities</p>
+          <p className="mt-2 text-2xl font-bold text-[#1F2937]">
             {metadata.total}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-gray-100 bg-white p-5">
-          <p className="text-sm text-gray-500">Current Page</p>
-          <p className="mt-2 text-2xl font-bold text-[#2049C7]">
+        <div className="rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
+          <p className="text-sm text-[#6B7280]">Current Page</p>
+          <p className="mt-2 text-2xl font-bold text-[#155DFC]">
             {metadata.page}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-gray-100 bg-white p-5">
-          <p className="text-sm text-gray-500">Total Pages</p>
-          <p className="mt-2 text-2xl font-bold text-[#172033]">
+        <div className="rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
+          <p className="text-sm text-[#6B7280]">Total Pages</p>
+          <p className="mt-2 text-2xl font-bold text-[#1F2937]">
             {metadata.totalPages}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-gray-100 bg-white p-5">
-          <p className="text-sm text-gray-500">Activities Per Page</p>
-          <p className="mt-2 text-2xl font-bold text-[#172033]">
+        <div className="rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
+          <p className="text-sm text-[#6B7280]">Activities Per Page</p>
+          <p className="mt-2 text-2xl font-bold text-[#1F2937]">
             {metadata.limit}
           </p>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-gray-100 bg-white p-5">
+      <div className="rounded-xl border border-[#E5E7EB] bg-white p-5 shadow-sm">
         <div className="mb-5">
-          <h2 className="font-semibold text-[#172033]">
+          <h2 className="font-semibold text-[#1F2937]">
             Search & Filters
           </h2>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-[#6B7280]">
             Find activities by actor, category, action, or request path.
           </p>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#172033]">
+            <label className="mb-2 block text-sm font-medium text-[#1F2937]">
               Search
             </label>
             <input
@@ -235,12 +236,12 @@ export default function AdminAuditLogsPage() {
                 setPage(1);
               }}
               placeholder="Search activities..."
-              className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm outline-none focus:border-[#2049C7]"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-white px-4 py-3 text-sm text-[#1F2937] outline-none transition focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/10"
             />
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#172033]">
+            <label className="mb-2 block text-sm font-medium text-[#1F2937]">
               Category
             </label>
             <select
@@ -249,7 +250,7 @@ export default function AdminAuditLogsPage() {
                 setCategory(e.target.value);
                 setPage(1);
               }}
-              className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#2049C7]"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-white px-4 py-3 text-sm text-[#1F2937] outline-none transition focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/10"
             >
               <option value="">All Categories</option>
               <option value="DIPLOMA">Diploma</option>
@@ -261,7 +262,7 @@ export default function AdminAuditLogsPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#172033]">
+            <label className="mb-2 block text-sm font-medium text-[#1F2937]">
               Action
             </label>
             <select
@@ -270,7 +271,7 @@ export default function AdminAuditLogsPage() {
                 setAction(e.target.value);
                 setPage(1);
               }}
-              className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#2049C7]"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-white px-4 py-3 text-sm text-[#1F2937] outline-none transition focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/10"
             >
               <option value="">All Actions</option>
               <option value="CREATE">Create</option>
@@ -282,7 +283,7 @@ export default function AdminAuditLogsPage() {
           </div>
 
           <div>
-            <label className="mb-2 block text-sm font-medium text-[#172033]">
+            <label className="mb-2 block text-sm font-medium text-[#1F2937]">
               Sort By
             </label>
             <select
@@ -291,7 +292,7 @@ export default function AdminAuditLogsPage() {
                 setSortBy(e.target.value);
                 setPage(1);
               }}
-              className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm outline-none focus:border-[#2049C7]"
+              className="w-full rounded-lg border border-[#E5E7EB] bg-white px-4 py-3 text-sm text-[#1F2937] outline-none transition focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/10"
             >
               <option value="createdAt">Date</option>
               <option value="action">Action</option>
@@ -303,7 +304,7 @@ export default function AdminAuditLogsPage() {
 
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <label className="text-sm font-medium text-[#172033]">
+            <label className="text-sm font-medium text-[#1F2937]">
               Order:
             </label>
             <select
@@ -312,7 +313,7 @@ export default function AdminAuditLogsPage() {
                 setSortOrder(e.target.value);
                 setPage(1);
               }}
-              className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm outline-none focus:border-[#2049C7]"
+              className="rounded-lg border border-[#E5E7EB] bg-white px-3 py-2 text-sm text-[#1F2937] outline-none transition focus:border-[#155DFC]"
             >
               <option value="desc">Newest First</option>
               <option value="asc">Oldest First</option>
@@ -321,43 +322,43 @@ export default function AdminAuditLogsPage() {
 
           <button
             onClick={resetFilters}
-            className="rounded-xl border border-gray-200 px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-50"
+            className="rounded-lg border border-[#E5E7EB] px-4 py-2 text-sm font-medium text-[#6B7280] transition hover:border-[#155DFC] hover:bg-[#EAF2FF] hover:text-[#155DFC]"
           >
             Reset Filters
           </button>
         </div>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white">
-        <div className="border-b border-gray-100 px-5 py-4">
-          <h2 className="font-semibold text-[#172033]">
+      <div className="overflow-hidden rounded-xl border border-[#E5E7EB] bg-white shadow-sm">
+        <div className="border-b border-[#E5E7EB] px-5 py-4">
+          <h2 className="font-semibold text-[#1F2937]">
             Activity History
           </h2>
         </div>
 
         {loading ? (
-          <div className="p-10 text-center text-sm text-gray-500">
+          <div className="p-10 text-center text-sm text-[#6B7280]">
             Loading audit logs...
           </div>
         ) : error ? (
           <div className="p-10 text-center">
-            <p className="text-sm text-red-600">{error}</p>
+            <p className="text-sm text-[#C43D43]">{error}</p>
             <button
               onClick={refreshLogs}
-              className="mt-4 rounded-xl bg-[#2049C7] px-5 py-2.5 text-sm font-medium text-white"
+              className="mt-4 rounded-lg bg-[#155DFC] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#124BD1]"
             >
               Try Again
             </button>
           </div>
         ) : logs.length === 0 ? (
-          <div className="p-10 text-center text-sm text-gray-500">
+          <div className="p-10 text-center text-sm text-[#6B7280]">
             No audit logs found.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[1100px] text-left">
               <thead className="bg-[#F7F8FC]">
-                <tr className="text-xs font-semibold uppercase tracking-wide text-gray-500">
+                <tr className="text-xs font-semibold uppercase tracking-wide text-[#6B7280]">
                   <th className="px-5 py-4">Administrator</th>
                   <th className="px-5 py-4">Action</th>
                   <th className="px-5 py-4">Category</th>
@@ -367,17 +368,20 @@ export default function AdminAuditLogsPage() {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-[#E5E7EB]">
                 {logs.map((log) => (
-                  <tr key={log.id} className="text-sm hover:bg-gray-50">
+                  <tr
+                    key={log.id}
+                    className="text-sm transition hover:bg-[#F7F8FC]"
+                  >
                     <td className="px-5 py-4">
-                      <p className="font-semibold text-[#172033]">
+                      <p className="font-semibold text-[#1F2937]">
                         {log.actorUsername || "Unknown"}
                       </p>
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="mt-1 text-xs text-[#6B7280]">
                         {log.actorEmail || "-"}
                       </p>
-                      <span className="mt-1 inline-block text-xs text-[#2049C7]">
+                      <span className="mt-1 inline-block text-xs font-medium text-[#155DFC]">
                         {log.actorRole || "-"}
                       </span>
                     </td>
@@ -393,30 +397,30 @@ export default function AdminAuditLogsPage() {
                     </td>
 
                     <td className="px-5 py-4">
-                      <span className="rounded-lg bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700">
+                      <span className="rounded-lg bg-[#F3F4F6] px-3 py-1 text-xs font-medium text-[#4B5563]">
                         {log.category}
                       </span>
                     </td>
 
                     <td className="px-5 py-4">
-                      <p className="font-medium text-[#172033]">
+                      <p className="font-medium text-[#1F2937]">
                         {log.entityType || "-"}
                       </p>
-                      <p className="mt-1 max-w-[180px] truncate text-xs text-gray-500">
+                      <p className="mt-1 max-w-[180px] truncate text-xs text-[#6B7280]">
                         {log.entityId || "-"}
                       </p>
                     </td>
 
                     <td className="px-5 py-4">
-                      <p className="font-semibold text-[#172033]">
+                      <p className="font-semibold text-[#1F2937]">
                         {log.httpMethod || "-"}
                       </p>
-                      <p className="mt-1 max-w-[220px] truncate text-xs text-gray-500">
+                      <p className="mt-1 max-w-[220px] truncate text-xs text-[#6B7280]">
                         {log.path || "-"}
                       </p>
                     </td>
 
-                    <td className="whitespace-nowrap px-5 py-4 text-xs text-gray-600">
+                    <td className="whitespace-nowrap px-5 py-4 text-xs text-[#6B7280]">
                       {formatDate(log.createdAt)}
                     </td>
                   </tr>
@@ -427,8 +431,8 @@ export default function AdminAuditLogsPage() {
         )}
 
         {!loading && !error && (
-          <div className="flex flex-col gap-3 border-t border-gray-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-gray-500">
+          <div className="flex flex-col gap-3 border-t border-[#E5E7EB] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-[#6B7280]">
               Showing {logs.length} of {metadata.total} activities
             </p>
 
@@ -439,12 +443,12 @@ export default function AdminAuditLogsPage() {
                   setLoading(true);
                   setPage((current) => current - 1);
                 }}
-                className="rounded-xl border border-gray-200 px-4 py-2 text-sm font-medium text-[#172033] disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-lg border border-[#E5E7EB] px-4 py-2 text-sm font-medium text-[#1F2937] transition hover:border-[#155DFC] hover:text-[#155DFC] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Previous
               </button>
 
-              <span className="px-2 text-sm text-gray-600">
+              <span className="px-2 text-sm text-[#6B7280]">
                 {page} / {metadata.totalPages}
               </span>
 
@@ -454,7 +458,7 @@ export default function AdminAuditLogsPage() {
                   setLoading(true);
                   setPage((current) => current + 1);
                 }}
-                className="rounded-xl border border-gray-200 px-4 py-2 text-sm font-medium text-[#172033] disabled:cursor-not-allowed disabled:opacity-40"
+                className="rounded-lg border border-[#E5E7EB] px-4 py-2 text-sm font-medium text-[#1F2937] transition hover:border-[#155DFC] hover:text-[#155DFC] disabled:cursor-not-allowed disabled:opacity-40"
               >
                 Next
               </button>

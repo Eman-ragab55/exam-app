@@ -10,6 +10,35 @@ interface FormErrors {
   confirmPassword?: string;
 }
 
+function EyeIcon({ visible }: { visible: boolean }) {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {visible ? (
+        <>
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+        </>
+      ) : (
+        <>
+          <path d="M3 3l18 18" />
+          <path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a16 16 0 0 1-3.1 3.8" />
+          <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10 10 0 0 0 4-.8" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 function ResetPasswordContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -90,61 +119,53 @@ function ResetPasswordContent() {
   };
 
   const inputClass = (field: keyof FormErrors) =>
-    `h-[42px] w-full border bg-white pl-9 pr-10 text-xs text-[#172033] outline-none transition placeholder:text-[#9CA3AF] ${
+    `h-11 w-full rounded-md border bg-white px-3 pr-11 text-sm text-[#1F2937] outline-none transition placeholder:text-[#9CA3AF] focus:border-[#2049C7] ${
       errors[field]
         ? "border-[#C43D43] bg-[#FFF5F5]"
-        : "border-[#172033] focus:border-[#2049C7]"
+        : "border-[#D1D5DB]"
     }`;
 
   return (
     <div className="w-full">
       {/* Heading */}
       <div className="mb-7">
-        <h1 className="text-[30px] font-bold leading-[1.15] tracking-tight text-[#172033]">
-          Create a New
-          <br />
-          Password
+        <h1 className="text-2xl font-bold tracking-tight text-[#1F2937]">
+          Reset Password
         </h1>
 
-        <div className="mt-2 h-[4px] w-[105px] -rotate-[3deg] rounded-full bg-[#FF8068]" />
-
-        <p className="mt-4 text-xs leading-6 text-[#374151]">
-          Create a new strong password for your account.
+        <p className="mt-2 text-sm leading-6 text-[#6B7280]">
+          Create a new password for your account. Make sure it is
+          strong and easy for you to remember.
         </p>
       </div>
+
+      {!token && (
+        <p
+          className="mb-5 rounded-md bg-[#FFF5F5] p-3 text-xs leading-5 text-[#C43D43]"
+          role="alert"
+        >
+          Reset token is missing or invalid. Please request a new
+          password reset link.
+        </p>
+      )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-5">
         {/* New Password */}
         <div className="space-y-2">
           <label
             htmlFor="password"
-            className="block text-[10px] font-semibold text-[#172033]"
+            className="block text-sm font-medium text-[#374151]"
           >
             New Password
           </label>
 
           <div className="relative">
-            <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#172033]"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="4" y="10" width="16" height="11" rx="1" />
-              <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-            </svg>
-
             <input
               id="password"
               name="password"
               type={showPassword ? "text" : "password"}
               value={password}
+              disabled={isLoading || !token}
               onChange={(event) => {
                 setPassword(event.target.value);
                 setErrors((prev) => ({
@@ -154,88 +175,47 @@ function ResetPasswordContent() {
                 setFormError("");
               }}
               placeholder="Enter new password"
+              aria-invalid={Boolean(errors.password)}
               className={inputClass("password")}
             />
 
             <button
               type="button"
               onClick={() => setShowPassword((prev) => !prev)}
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#2049C7]"
               aria-label={showPassword ? "Hide password" : "Show password"}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#172033]"
             >
-              {showPassword ? (
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M3 3l18 18" />
-                  <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
-                  <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2-2.2 3" />
-                  <path d="M6.2 6.2C3.8 7.7 2.5 10 2.5 12c1 2.5 4.5 7 9.5 7 1.2 0 2.3-.3 3.3-.7" />
-                </svg>
-              ) : (
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="m3 3 18 18" />
-                </svg>
-              )}
+              <EyeIcon visible={showPassword} />
             </button>
           </div>
 
           {errors.password && (
-            <p className="text-[10px] text-[#C43D43]" role="alert">
+            <p className="text-xs text-[#C43D43]" role="alert">
               {errors.password}
             </p>
           )}
+
+          <p className="text-xs text-[#9CA3AF]">
+            Password must contain at least 8 characters.
+          </p>
         </div>
 
         {/* Confirm Password */}
         <div className="space-y-2">
           <label
             htmlFor="confirmPassword"
-            className="block text-[10px] font-semibold text-[#172033]"
+            className="block text-sm font-medium text-[#374151]"
           >
             Confirm New Password
           </label>
 
           <div className="relative">
-            <svg
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-[#172033]"
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="4" y="10" width="16" height="11" rx="1" />
-              <path d="M8 10V7a4 4 0 0 1 8 0v3" />
-            </svg>
-
             <input
               id="confirmPassword"
               name="confirmPassword"
               type={showConfirmPassword ? "text" : "password"}
               value={confirmPassword}
+              disabled={isLoading || !token}
               onChange={(event) => {
                 setConfirmPassword(event.target.value);
                 setErrors((prev) => ({
@@ -245,92 +225,65 @@ function ResetPasswordContent() {
                 setFormError("");
               }}
               placeholder="Confirm your new password"
+              aria-invalid={Boolean(errors.confirmPassword)}
               className={inputClass("confirmPassword")}
             />
 
             <button
               type="button"
-              onClick={() => setShowConfirmPassword((prev) => !prev)}
-              aria-label={
-                showConfirmPassword ? "Hide password" : "Show password"
+              onClick={() =>
+                setShowConfirmPassword((prev) => !prev)
               }
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#172033]"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#2049C7]"
+              aria-label={
+                showConfirmPassword
+                  ? "Hide confirm password"
+                  : "Show confirm password"
+              }
             >
-              {showConfirmPassword ? (
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M3 3l18 18" />
-                  <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
-                  <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2-2.2 3" />
-                  <path d="M6.2 6.2C3.8 7.7 2.5 10 2.5 12c1 2.5 4.5 7 9.5 7 1.2 0 2.3-.3 3.3-.7" />
-                </svg>
-              ) : (
-                <svg
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="m3 3 18 18" />
-                </svg>
-              )}
+              <EyeIcon visible={showConfirmPassword} />
             </button>
           </div>
 
           {errors.confirmPassword && (
-            <p className="text-[10px] text-[#C43D43]" role="alert">
+            <p className="text-xs text-[#C43D43]" role="alert">
               {errors.confirmPassword}
             </p>
           )}
         </div>
 
         {/* General Error */}
-        {formError && (
+        {formError && token && (
           <p
-            className="text-[10px] font-medium text-[#C43D43]"
+            className="rounded-md bg-[#FFF5F5] p-3 text-xs text-[#C43D43]"
             role="alert"
           >
             {formError}
           </p>
         )}
 
-        {/* Reset Password Button */}
+        {/* Submit Button */}
         <button
           type="submit"
           disabled={isLoading || !token}
-          className="w-full border border-[#172033] bg-[#2049C7] py-3 text-xs font-bold text-white shadow-[3px_4px_0px_#172033] transition hover:bg-[#193EAE] active:translate-y-[2px] active:shadow-none disabled:cursor-not-allowed disabled:opacity-60"
+          className="h-11 w-full rounded-md bg-[#2049C7] text-sm font-semibold text-white transition hover:bg-[#193EAE] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {isLoading ? "Resetting Password..." : "Reset Password"}
         </button>
       </form>
 
-      {/* Divider */}
-      <div className="my-5 border-t border-dashed border-[#AEB3C0]" />
-
-      {/* Register Link */}
-      <p className="text-center text-[10px] text-[#374151]">
-        Don’t have an account?{" "}
-        <Link
-          href="/register"
-          className="font-semibold text-[#2049C7] underline"
-        >
-          Create yours
-        </Link>
-      </p>
+      {/* Back to Login */}
+      <div className="mt-6 border-t border-[#E5E7EB] pt-5">
+        <p className="text-center text-sm text-[#6B7280]">
+          Remember your password?{" "}
+          <Link
+            href="/login"
+            className="font-semibold text-[#2049C7] hover:underline"
+          >
+            Back to Login
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }

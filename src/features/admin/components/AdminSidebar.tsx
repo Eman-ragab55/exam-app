@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -16,31 +15,15 @@ interface UserProfile {
 }
 
 const navigationLinks = [
-  {
-    label: "Diplomas",
-    href: "/admin/diplomas",
-  },
-  {
-    label: "Exams",
-    href: "/admin/exams",
-  },
-  {
-    label: "Account Settings",
-    href: "/account",
-  },
-  {
-    label: "Audit Log",
-    href: "/admin/audit-logs",
-  },
-  {
-  label: "Users",
-  href: "/admin/users",
-},
+  { label: "Diplomas", href: "/admin/diplomas" },
+  { label: "Exams", href: "/admin/exams" },
+  { label: "Account Settings", href: "/admin/account" },
+  { label: "Audit Logs", href: "/admin/audit-logs" },
+  { label: "Users", href: "/admin/users" },
 ];
 
 export default function AdminSidebar() {
   const pathname = usePathname();
-
   const [user, setUser] = useState<UserProfile | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -51,12 +34,10 @@ export default function AdminSidebar() {
           cache: "no-store",
         });
 
-        if (!response.ok) {
-          throw new Error("Failed to load profile");
-        }
+        if (!response.ok) throw new Error("Failed to load profile");
 
         const data = await response.json();
-        setUser(data.user);
+        setUser(data?.payload?.user || data?.user || null);
       } catch (error) {
         console.error("Admin profile error:", error);
       } finally {
@@ -74,59 +55,54 @@ export default function AdminSidebar() {
   const displayName = fullName || user?.username || "Admin";
 
   return (
-    <aside className="flex min-h-screen w-64 shrink-0 flex-col border-r border-gray-200 bg-white px-5 py-7">
+    <aside className="flex min-h-screen w-64 shrink-0 flex-col border-r border-[#172131] bg-[#202B3C] px-5 py-7">
       <div className="mb-10 px-2">
-        <h1 className="text-2xl font-bold tracking-wide text-[#2049C7]">
+        <h1 className="text-2xl font-bold tracking-wide text-[#AEB7C5]">
           ELEVATE
         </h1>
-
-        <p className="mt-1 text-sm font-medium text-[#172033]">
-          Exam App
-        </p>
+        <p className="mt-1 text-sm font-medium text-white">Exam App</p>
       </div>
 
       <nav className="flex-1 space-y-2">
         {navigationLinks.map((link) => {
           const isActive =
-            pathname === link.href ||
-            pathname.startsWith(`${link.href}/`);
+            pathname === link.href || pathname.startsWith(`${link.href}/`);
 
           return (
             <Link
               key={link.href}
               href={link.href}
-              className={`block rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
+              className={`flex items-center gap-3 rounded-md border px-4 py-3 text-sm font-medium transition-colors ${
                 isActive
-                  ? "bg-[#2049C7] text-white"
-                  : "text-[#172033] hover:bg-[#EFF4FF]"
+                  ? "border-[#718096] bg-[#354357] text-white"
+                  : "border-transparent text-[#C2CAD5] hover:bg-[#2B394D] hover:text-white"
               }`}
             >
-              {link.label}
+              <span>{link.label}</span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="border-t border-gray-200 pt-5">
+      <div className="border-t border-[#3A4658] pt-5">
         <div className="flex items-center gap-3 px-1">
           {user?.profilePhoto ? (
             <img
               src={user.profilePhoto}
               alt={displayName}
-              className="h-10 w-10 rounded-full object-cover"
+              className="h-10 w-10 shrink-0 rounded-md object-cover"
             />
           ) : (
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EFF4FF] text-sm font-bold text-[#2049C7]">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#354357] text-sm font-bold text-white">
               {displayName.charAt(0).toUpperCase()}
             </div>
           )}
 
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-[#172033]">
+            <p className="truncate text-sm font-semibold text-white">
               {loading ? "Loading..." : displayName}
             </p>
-
-            <p className="truncate text-xs text-gray-500">
+            <p className="truncate text-xs text-[#AAB4C2]">
               {user?.role || "Admin"}
             </p>
           </div>
@@ -135,7 +111,7 @@ export default function AdminSidebar() {
         <form action="/api/auth/logout" method="POST">
           <button
             type="submit"
-            className="mt-5 w-full rounded-xl px-4 py-3 text-left text-sm font-medium text-[#172033] transition-colors hover:bg-red-50 hover:text-red-600"
+            className="mt-5 w-full rounded-md px-4 py-3 text-left text-sm font-medium text-[#C2CAD5] transition-colors hover:bg-[#354357] hover:text-red-300"
           >
             Logout
           </button>
